@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>小白，快跑！ · 六版收藏册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233455;background:#dce7f2;font:16px system-ui}main{max-width:540px;margin:auto;min-height:100vh;padding:26px clamp(18px,6vw,42px) 44px;background:linear-gradient(90deg,transparent 16px,#f5caca 17px,transparent 18px),repeating-linear-gradient(#fffef8 0 29px,#dce6f2 29px 30px);box-shadow:0 2px 35px #26375520}header,article,a,section{display:flex;align-items:center;justify-content:space-between}button{font:inherit;background:white;border:1.5px solid #2456ac;border-radius:8px;padding:8px 12px;color:#2456ac;cursor:pointer}article{margin:24px 0 12px}h1,h2{font-family:KaiTi,STKaiti,serif;color:#2456ac}h1{font-size:clamp(26px,8vw,40px);margin:0 0 14px;transform:rotate(-3deg);background:linear-gradient(transparent 72%,#ffdf73 72%);width:fit-content}canvas{width:34%;height:auto}a{background:#fffef8;text-decoration:none;color:#223350;padding:14px;margin:10px 0;border:1.6px solid #34558c;box-shadow:3px 3px #d6e4fb;border-radius:8px 4px 10px 5px;gap:12px}a:hover{transform:translateY(-2px)}a:first-of-type{background:#2456ac;color:white;padding:20px 14px}b{font-size:19px}i{font:700 20px Georgia;color:#2456ac}a:first-of-type i{color:#ffdf73}span{flex:1}small{display:block;font-size:13px;margin-top:4px;opacity:.87}footer{font-size:13px;line-height:1.9;margin-top:25px}h2{font-size:18px;margin:25px 0 12px}header{font-size:14px;color:#2456ac}input{width:100%;padding:8px}</style>
+<main><header>✎　小白的版本收藏册<button id="share">分享合集 ↗</button></header><input id="url" readonly hidden>
+<article><div><h1>小白，快跑！</h1>六本作业，六次冒险。</div><canvas width="320" height="300"></canvas></article>
+<a href="v6.html"><i>V6</i><span><b>小白的异想校园</b><small>地图闯关 · 画线魔法 · 收集换装</small></span>开跑 ›</a>
+<h2>翻翻以前的作业本</h2>
+<a href="v5.html"><i>V5</i><span>小白分班日<small>从自由练习到竞赛加试，五档难度</small></span>›</a>
+<a href="v4.html"><i>V4</i><span>期末生存危机<small>躲开函数曲线，收集纪念章</small></span>›</a>
+<a href="v3.html"><i>V3</i><span>课本大暴走<small>挑选文具，试试完美闪避</small></span>›</a>
+<a href="v2.html"><i>V2</i><span>课间奇遇<small>边跑边画，挑战课间小测</small></span>›</a>
+<a href="v1.html"><i>V1</i><span>第一张草稿纸<small>回到小白最初的冒险</small></span>›</a>
+<footer>建议手机竖屏游玩。拖动小白躲避危险，浏览器返回可切换版本。进度保存在当前浏览器，换设备前可从 V6 设置导出存档。</footer></main>
+<script>
+const meta={skin:0},scarves=['#2456ac'];function dressColor(){return '#fffef8'}function outfit(){}
+const c=document.querySelector('canvas'),x=c.getContext('2d'),P=Math.PI,D='#282a40',B='#2456ac',R='#d85052',Y='#ffdf73',W='#fffef8',L='#dceafe',sin=Math.sin,cos=Math.cos,rand=Math.random,lim=(v,l,h)=>Math.max(l,Math.min(v,h)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+x.scale(2,2)
+let seed=1,rr=()=>((seed=seed*16807%2147483647)/2147483647-.5)
+function at(a,b,f,r=0,s=1){x.save();x.translate(a,b);x.rotate(r);x.scale(s,s);f();x.restore()}
+function path(q,f,k=D,w=2,close=true){x.lineCap=x.lineJoin='round';for(let z=0;z<2;z++){x.beginPath();let a=q[0],b=q[1];x.moveTo(a,b);for(let i=2;i<q.length;i+=2){let u=q[i],v=q[i+1],n=Math.ceil(Math.hypot(a-u,b-v)/7)||1;for(let j=1;j<=n;j++)x.lineTo(a+(u-a)*j/n+rr()*1.5,b+(v-b)*j/n+rr()*1.5);a=u;b=v}if(close)x.closePath();if(!z&&f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.globalAlpha*=z?.48:1;x.lineWidth=z?w*.58:w;x.stroke();if(z)x.globalAlpha/=.48}}}
+function line(q,k=D,w=2){path(q,0,k,w,false)}
+function oval(a,b,r,h=r,f=W,k=D,w=2){let q=[];for(let i=0;i<24;i++)q.push(a+r*cos(i*P/12),b+h*sin(i*P/12));path(q,f,k,w)}
+function box(a,b,w,h,f=W,k=D){path([a,b+3,a+w-3,b,a+w,b+h-2,a+2,b+h],f,k)}
+function txt(t,a,b,s=16,k=D,r=0){at(a,b,()=>{x.font='bold '+s+'px KaiTi,STKaiti,"Kaiti SC",cursive,system-ui';x.fillStyle=k;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,1,354)},r)}
+function star(a,b,r,f=Y){let q=[];for(let i=0;i<10;i++){let t=i*P/5-1.7,h=i%2?r*.48:r;q.push(a+h*cos(t),b+h*sin(t))}path(q,f,B,1.4)}
+function hatch(a,b,w,h,k=B){for(let i=0;i<w;i+=2.6)line([a+i,b+h+rr()*3,a+i+Math.min(h*.6,w-i),b+rr()*4],k,1.4)}
+let time=0
+function boy(a,b,s,face='run',dir=1,walk=true){
+let t=walk?sin(time*14):0
+at(a,b,()=>{x.scale(dir,1);x.translate(0,-Math.abs(t)*3)
+path([-12,10,-46,-1,-72,3,-92,-6,-85,6,-93,10,-68,16,-45,11,-20,27],scarves[meta.skin],D,2.5)
+line([-80,5,-65,9,-48,6,-24,15],'#86afff')
+for(let i of [-1,1])at(i*9,39,()=>{box(-6,-3,12,20,W);oval(2,16,10,6,B)},i*(.56+t*.52))
+path([-16,16,-21,42,18,42,14,13],dressColor(),D,2.6)
+for(let i of [-1,1])at(i*14,22,()=>{oval(0,8,7,13);oval(1,19,7,7)},i*(.95+t*.46))
+oval(0,-10,38,33,W,D,2.7)
+path([-35,-3,-48,4,-41,-11,-56,-10,-42,-24,-53,-28,-34,-34,-45,-48,-26,-44,-29,-60,-12,-49,-7,-69,3,-52,18,-62,15,-47,36,-56,29,-40,48,-42,39,-30,55,-24,42,-18,51,-6,39,-8,38,5,29,-10,24,-19,19,-9,11,-26,7,-11,-2,-23,-14,-6,-13,-21,-26,-6,-25,-16],W,D,2.6)
+line([-24,-35,-16,-30,-11,-32]);line([3,-42,7,-36,17,-30]);line([-34,-29,-29,-28])
+for(let i of [-1,1]){let u=19*i+4
+if(face=='shine')star(u,0,8);else if(face=='sleep')line([u-5,0,u+5,0],D,2);else if(face=='panic'){oval(u,0,8,10,W,B);oval(u,0,3,4,B,B);line([27,0,30,10],B,3)}else if(face=='cool')oval(u,-1,13,10,D)
+else if(face=='sad'||face=='joy')line([u-8,2,u,-4,u+8,2],B,3)
+else {oval(u,0,7,9,B,B);hatch(u-5,-6,9,12,'#5883ca');oval(u+2,-3,2,2,W,0)}
+if(face=='sad')line([u,4,u-2,14],'#64acff',4)
+for(let j=0;j<3;j++)line([i*27+j*3,6,i*27+j*3-2,10],'#eb9593',1.5)}
+if(face=='cool')line([-8,-2,15,-2])
+if(face=='shock')oval(4,10,5,6);else line([0,9,4,face=='sad'?6:12,9,9])
+path([-27,13,-5,17,27,12,25,26,1,31,-27,26],scarves[meta.skin],D,2.4);hatch(-24,17,47,9,'#5682ce');outfit()
+},t*.055,s)}
+function tick(t){time=t/1000;x.clearRect(0,0,160,150);star(28,31,10);star(143,107,8);oval(96,140,37,3,L,0);boy(96,74,1);requestAnimationFrame(tick)}requestAnimationFrame(tick)
+document.getElementById('share').onclick=async function(){const url=location.href;if(location.protocol==='file:'){this.textContent='联网发布后可分享';return}try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);this.textContent='已复制链接'}catch(e){if(e.name==='AbortError')return;let t=document.getElementById('url');t.hidden=false;t.value=url;t.select()}}
+</script></html>
