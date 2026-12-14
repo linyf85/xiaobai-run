@@ -1,0 +1,677 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>小白，快跑！ 4.0 · 期末生存危机</title><style>*{touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;background:#d5e0ed;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}canvas{width:min(100vw,53.42vh);width:min(100vw,53.42dvh);aspect-ratio:390/730;box-shadow:0 6px 40px #22365035;cursor:pointer}</style><canvas width=780 height=1460></canvas><script>
+const c=document.querySelector('canvas'),x=c.getContext('2d'),P=Math.PI,D='#282a40',B='#2456ac',R='#d85052',Y='#ffdf73',W='#fffef8',L='#dceafe',sin=Math.sin,cos=Math.cos,rand=Math.random,lim=(v,l,h)=>Math.max(l,Math.min(v,h)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+x.scale(2,2)
+let seed=1,rr=()=>((seed=seed*16807%2147483647)/2147483647-.5)
+function at(a,b,f,r=0,s=1){x.save();x.translate(a,b);x.rotate(r);x.scale(s,s);f();x.restore()}
+function path(q,f,k=D,w=2,close=true){x.lineCap=x.lineJoin='round';for(let z=0;z<2;z++){x.beginPath();let a=q[0],b=q[1];x.moveTo(a,b);for(let i=2;i<q.length;i+=2){let u=q[i],v=q[i+1],n=Math.ceil(Math.hypot(a-u,b-v)/7)||1;for(let j=1;j<=n;j++)x.lineTo(a+(u-a)*j/n+rr()*1.5,b+(v-b)*j/n+rr()*1.5);a=u;b=v}if(close)x.closePath();if(!z&&f){x.fillStyle=f;x.fill()}if(k){x.strokeStyle=k;x.globalAlpha*=z?.48:1;x.lineWidth=z?w*.58:w;x.stroke();if(z)x.globalAlpha/=.48}}}
+function line(q,k=D,w=2){path(q,0,k,w,false)}
+function oval(a,b,r,h=r,f=W,k=D,w=2){let q=[];for(let i=0;i<24;i++)q.push(a+r*cos(i*P/12),b+h*sin(i*P/12));path(q,f,k,w)}
+function box(a,b,w,h,f=W,k=D){path([a,b+3,a+w-3,b,a+w,b+h-2,a+2,b+h],f,k)}
+function txt(t,a,b,s=16,k=D,r=0){at(a,b,()=>{x.font='bold '+s+'px KaiTi,STKaiti,"Kaiti SC",cursive,system-ui';x.fillStyle=k;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,1)},r)}
+function star(a,b,r,f=Y){let q=[];for(let i=0;i<10;i++){let t=i*P/5-1.7,h=i%2?r*.48:r;q.push(a+h*cos(t),b+h*sin(t))}path(q,f,B,1.4)}
+function hatch(a,b,w,h,k=B){for(let i=0;i<w;i+=2.6)line([a+i,b+h+rr()*3,a+i+Math.min(h*.6,w-i),b+rr()*4],k,1.4)}
+let time=0
+function boy(a,b,s,face='run',dir=1,walk=true){
+let t=walk?sin(time*14):0
+at(a,b,()=>{x.scale(dir,1);x.translate(0,-Math.abs(t)*3)
+path([-12,10,-46,-1,-72,3,-92,-6,-85,6,-93,10,-68,16,-45,11,-20,27],scarves[meta.skin],D,2.5)
+line([-80,5,-65,9,-48,6,-24,15],'#86afff')
+for(let i of [-1,1])at(i*9,39,()=>{box(-6,-3,12,20,W);oval(2,16,10,6,B)},i*(.56+t*.52))
+path([-16,16,-21,42,18,42,14,13],W,D,2.6)
+for(let i of [-1,1])at(i*14,22,()=>{oval(0,8,7,13);oval(1,19,7,7)},i*(.95+t*.46))
+oval(0,-10,38,33,W,D,2.7)
+path([-35,-3,-48,4,-41,-11,-56,-10,-42,-24,-53,-28,-34,-34,-45,-48,-26,-44,-29,-60,-12,-49,-7,-69,3,-52,18,-62,15,-47,36,-56,29,-40,48,-42,39,-30,55,-24,42,-18,51,-6,39,-8,38,5,29,-10,24,-19,19,-9,11,-26,7,-11,-2,-23,-14,-6,-13,-21,-26,-6,-25,-16],W,D,2.6)
+line([-24,-35,-16,-30,-11,-32]);line([3,-42,7,-36,17,-30]);line([-34,-29,-29,-28])
+for(let i of [-1,1]){let u=19*i+4
+if(face=='cool')oval(u,-1,13,10,D)
+else if(face=='sad'||face=='joy')line([u-8,2,u,-4,u+8,2],B,3)
+else {oval(u,0,7,9,B,B);hatch(u-5,-6,9,12,'#5883ca');oval(u+2,-3,2,2,W,0)}
+if(face=='sad')line([u,4,u-2,14],'#64acff',4)
+for(let j=0;j<3;j++)line([i*27+j*3,6,i*27+j*3-2,10],'#eb9593',1.5)}
+if(face=='cool')line([-8,-2,15,-2])
+if(face=='shock')oval(4,10,5,6);else line([0,9,4,face=='sad'?6:12,9,9])
+path([-27,13,-5,17,27,12,25,26,1,31,-27,26],scarves[meta.skin],D,2.4);hatch(-24,17,47,9,'#5682ce')
+},t*.055,s)}
+let buttons=[],mode='home',g,idx=0,pen=false,stroke=[],joy=null,fx=[],sound=true,ac,save,meta={open:0,best:0,win:0},msg='',until=0
+try{meta=JSON.parse(localStorage.baiV4Meta||localStorage.baiV3Meta)||meta;save=JSON.parse(localStorage.baiV4Run)}catch{}
+function keep(){try{localStorage.baiV4Meta=JSON.stringify(meta);localStorage.baiV4Run=JSON.stringify(save)}catch{}}
+function btn(t,a,b,w,h,fn,on=false,r=0){buttons.push({a,b,w,h,fn});at(a,b,()=>{box(-w/2+3,-h/2+4,w,h,on?D:L,B);box(-w/2,-h/2,w,h,on?B:W,B);txt(t,0,0,h>52?23:16,on?W:B)},r)}
+function say(t){msg=t;until=time+1.6}
+let names=['数学作业本','英语听力课','物理实验室','凌晨宿舍','期末考场','空白的一页'],bosses=['函数极限兽','复读收音机','磁力怪','早八闹钟','监考之眼','影子小白'],symbols=['2+∫','ABC','Ωπλ','Z?!','×√0','@#&']
+let pageCache
+function paper(){if(pageCache){x.drawImage(pageCache,0,0,390,730);return}
+x.fillStyle=W;x.fillRect(0,0,390,730)
+for(let i=0;i<730;i+=27){x.fillStyle='#d9e5f3';x.fillRect(0,i,390,1)}
+x.fillStyle='#f4cccc';x.fillRect(26,0,1,730)
+for(let i=0;i<3200;i++){x.fillStyle=i%2?'#46341b0a':'#3861a20b';x.fillRect(rr()*390+195,rr()*730+365,1.5,1)}
+pageCache=document.createElement('canvas');pageCache.width=780;pageCache.height=1460;pageCache.getContext('2d').drawImage(c,0,0)
+}
+function home(){if(style==2)idx=day()%6;
+txt('04   /   期 末 生 存 危 机',125,43,16,B)
+btn('设置',335,42,70,32,()=>mode='options')
+at(195,145,()=>{line([-148,42,68,40,130,32],Y,15);[...'小白，快跑！'].forEach((m,i)=>{let u=[-133,-69,-27,20,86,143][i];txt(m,u+2,3,62,L);txt(m,u,0,62,i<2?D:B,i%2?.09:-.08)})},-.09)
+star(50,89,14);star(335,205,17);txt('!!',287,252,37,B,.3)
+for(let i=0;i<3;i++)line([56+i*8,380+i*10,128+i*5,375+i*10],B,1.8)
+oval(194,426,83,6,L,0);boy(198,331+sin(time*14)*4,1.52)
+enemy({x:64,y:253,r:23,k:0},0);enemy({x:325,y:397,r:21,k:1},0)
+txt(save?'上次停在 · '+names[save.id]:['「快点！它要把我擦掉啦…」','无尽课堂 · 看你能坚持几轮','每日挑战 · 今天是 '+names[day()%6]][style],195,464,18,D,-.03)
+if(style!=2){btn('‹',66,518,43,38,()=>idx=(idx+5)%6);btn('›',324,518,43,38,()=>idx=(idx+1)%6)}
+txt((idx>meta.open&&style!=2?'锁定  ':'第 '+(idx+1)+' 页  ')+names[idx],195,518,19)
+btn(save?'继续冒险  ›':idx>meta.open&&style!=2?'先通关上一页':'选择文具  ›',195,595,247,58,()=>{if(save){g=structuredCloneSafe(save);g.notice=null;idx=g.id;style=g.style;gear=g.w;diff=g.diff;choices=g.opts||[];ban=false;if(g.menu)mode=g.menu;else resume()}else if(idx<=meta.open||style==2)mode='equip'},true,-.026)
+btn(save?'另开一局':'玩法手册',124,670,121,40,()=>mode=save?'confirm':'help')
+btn('成就手册',266,670,121,40,()=>mode='journal')
+}
+function structuredCloneSafe(a){return JSON.parse(JSON.stringify(a))}
+let cards=['纸团连发','双倍珍珠','围巾旋风','带电笔迹','超大墨瓶','冰美式','旋转圆规','加长围巾','小饼干','风一样快','橡皮筋','自信墨镜'],desc=['发射间隔缩短 18%','多扔一颗纸团','周期性震退敌人','画线触敌造成伤害','墨水上限 +30，立即补满','旋风与护盾冷却缩短','多一颗环绕星，撞击敌人','扩大吸取和旋风范围','回复一颗心，满血加上限','奔跑速度 +15%','延长线条，反弹更远','每隔一段时间抵挡伤害'],pairs=[[0,1,'珍珠风暴'],[2,5,'冰冻龙卷'],[3,4,'高压电网'],[6,7,'星环领域']]
+let choices=[],deadline=0,task
+function start(){if(style==2)idx=day()%6;clear();pops=[];until=0;intro=time;flash=[];g={newBadges:[],noticeCount:0,nextNotice:0,serial:0,blocks:0,injuries:0,damage:0,peak:0,elites:0,pools:[],drops:[],mind:0,rule:0,style,w:gear,diff,charges:1,recover:0,aim:0,angle:0,roll:0,dashes:0,parry:0,perfect:0,power:0,lead:6,slow:0,chill:0,route:0,orbit:0,swing:0,last:-10,pets:[],relic:[],cash:0,hits:0,fused:0,refresh:3,banned:[],shop:0,seed:day()+6357,combo:0,high:0,lastKill:-10,rage:0,quick:0,guard:0,ice:0,idle:0,letters:0,haz:[],trail:[],round:0,draws:0,id:idx,x:195,y:389,h:hearts[diff],max:hearts[diff],t:0,lv:1,xp:0,ink:100,kill:0,v:Array(80).fill(0),e:[],shots:[],loot:[{x:120,y:315,k:0},{x:224,y:272,k:0},{x:295,y:380,k:0},{x:163,y:483,k:0}],walls:[],spawn:0,cd:0,spin:2,shield:0,inv:0,event:0,boss:false,help:!meta.learn,points:0};g.rule=diff&&randomGame()<.55?1+Math.floor(randomGame()*5):0;if(g.rule==2)g.refresh+=2;if(g.rule==4)g.cash+=16;if(g.rule==5){g.v[4]++;g.ink=130}fx=[];spawn(0);g.e[0].x=87;g.e[0].y=183;mode='intro';checkpoint()}
+function checkpoint(){g.menu=['shop','branch','paper','level','ending'].includes(mode)?mode:null;save=structuredCloneSafe(g);keep()}
+function clear(){tab=0;joy=null;pen=false;stroke=[]}
+function resume(){clear();mode='ready';deadline=time+1.4;g.inv=Math.max(1,g.inv)}
+function pause(){clear();checkpoint();mode='pause'}
+function finish(win){clear();if(win&&idx==5&&g.end==null){mode='ending';checkpoint();return}meta.high=Math.max(meta.high||0,g.high);meta.draws=(meta.draws||0)+g.draws;meta.runs++;meta.total+=g.kill;mode=win?'win':'lost';save=null;meta.best=Math.max(meta.best,g.points);if(win&&style==0){meta.open=Math.max(meta.open,Math.min(5,idx+1));meta.win++}award(win);keep();beep(win?900:160)}
+function unlock(i){let p=pairs[i];return g.v[p[0]]&&g.v[p[1]]}
+
+function need(){return Math.ceil(8+4*g.lv+.63*g.lv*g.lv)}
+function pick(i){let old=pairs.map((_,j)=>unlock(j));g.v[i]++;if(i==72){g.max--;g.h=Math.min(g.h,g.max)}fusion();g.cash+=(owns(5)?6:0)+g.v[65]*3;if(i==64)g.cash+=15;if(i==71)g.refresh++;if(i==29)g.used=0;if(i==8){if(g.h==g.max)g.max++;g.h++}if(i==4)g.ink=maxInk();if(i==11)g.shield=0;pairs.forEach((p,j)=>{if(!old[j]&&unlock(j))say('合体！'+p[2])});mode='play';g.inv=1;checkpoint()}
+function spawn(k,b=false){let a=randomGame()*P*2,u=195+260*cos(a),v=366+420*sin(a);if(dist({x:u,y:v},g)<160){u=390-u;v=730-v}
+let hp=b?[260,320,390,460,540,650][idx]+g.round*90:[4,12,3,5,9,3,4,4,5,6][k]*(1+Math.min(1,g.t/158)+idx*.075+g.round*.25)
+hp=Math.max(1,Math.round((hp)*life[g.diff]));let mod=b?-1:g.diff==4||g.diff==3&&randomGame()<.27?Math.floor(randomGame()*12):-1;if(mod==0||mod==11)hp*=2;if(!b&&dist(g,{x:lim(u,9,381),y:lim(v,100,648)})<120){u=g.x<195?370:20;v=g.y<380?630:110}g.e.push({mod,x:b?195:lim(u,9,381),y:b?102:lim(v,100,648),r:b?34:mod==0?25:k==1?21:16,k,h:hp,max:hp,b,age:0,next:b ? .65 : 1.6,hit:0,vx:0,vy:0,stun:0})}
+function burst(o,k=B){for(let j=0;j<7;j++)fx.push({x:o.x,y:o.y,u:rr()*170,v:rr()*170,t:.35,k})}
+function hurt(o,d,ink=false){if(o.h<=0||o.b&&o.safe>g.t)return;if(o.armor&&!ink&&g.roll<=0)d*=.45;if(unlock(21)&&dist(g,o)<65)d+=3;if(unlock(18)&&g.rage>0)d+=2;if(o.elite)d+=g.v[69]*2;if(g.ice>0)d+=g.v[58];if(owns(7)&&g.h==g.max)d+=2;if(g.fused)d+=Math.min(2,Math.ceil(g.fused/2));let crit=randomGame()<Math.min(.65,g.v[15]*.15+g.v[67]*.07+(owns(1)?.2:0));if(crit)d*=unlock(6)?2.5:2;d=Math.max(1,Math.round(d*(1+.5*g.v[72]+.45*g.v[75]+(g.h<=2?.7*g.v[76]:0))));if(o.b){let t=g.t-(o.window??g.t);o.load=Math.max(0,(o.load||0)-t*o.max*.029);o.window=g.t;d=Math.min(d,o.max*.07);let base=Math.min(d,Math.max(0,o.max*.049-o.load));d=base+(d-base)*.045;o.load+=base;d=Math.round(d*10)/10}impact(o,d,crit||d>=5);let prev=o.h;o.h-=d;if(o.b){for(let f of [.66,.32])if(prev>o.max*f&&o.h<=o.max*f){o.h=o.max*f;o.safe=g.t+1.15;o.next=o.age+.1;break}}if(idx==4&&o.k==0&&!ink){o.h=Math.max(1,o.h);if(!o.tip&&o.h==1){o.tip=1;say('用画线补掉 59！')}}g.damage+=Math.round(Math.max(0,prev-Math.max(0,o.h)));g.peak=Math.max(g.peak,Math.round(d));o.hit=.1;if(o.h<=0&&o.mod==2){o.h=o.max;o.mod=-1;burst(o,Y);return}if(o.h<=0){if(o.mod==10)nova(o,6,85,true);g.cash+=o.stolen||0;burst(o);g.kill++;onKill(o);g.points+=g.v[24]&&g.combo>1?20:10;g.loot.push({x:o.x,y:o.y,xp:o.elite?12:o.r==12?1:o.k==1?4:2,k:!o.elite&&randomGame()<.08?1:0});if(g.loot.length>65)g.loot.shift()}}
+function nearest(o,a,b){let u=b.x-a.x,v=b.y-a.y,t=lim(((o.x-a.x)*u+(o.y-a.y)*v)/(u*u+v*v||1),0,1);return {x:a.x+u*t,y:a.y+v*t}}
+function ring(j){let r=unlock(3)?85:56,t=g.t*3.3+j*P*2/g.v[6];return{x:g.x+r*cos(t),y:g.y+r*sin(t)}}
+function eventStart(){clear();mode='event';g.event++;let code=(idx*3+g.event+Math.floor(randomGame()*10))%20;task={code,count:0,x:195,y:400,at:time,slot:Math.floor(randomGame()*4)};deadline=time+7;checkpoint()}
+function eventEnd(ok){mode='play';g.inv=1.5;if(ok){g.h=Math.min(g.h+1,g.max);g.points+=100;g.xp+=5;g.ink=maxInk()}say(ok?'抓到了！补血 + 满墨':'差一点，再跑！');checkpoint()}
+function update(dt){music();shake-=dt;freeze-=dt;if(freeze>0)return;
+if(mode=='ready'&&time>=deadline)mode='play'
+if(mode=='event'&&time>=deadline)eventEnd(false)
+if(mode!='play')return
+if(pen&&time>deadline)release()
+let d=dt*(pen?.1/(g.v[53]+1):g.slow>0?.38:1),v=g.v,old=g.t;g.t+=d;g.inv-=d;g.cd-=d;g.spawn-=d;g.spin-=d;g.shield-=d;g.ink=Math.min(maxInk(),g.ink+d*(5+(g.idle>1?v[25]*8:0)+(unlock(12)?12:0)));environment(d,old);g.chill-=d;lessons(d,old);if(mode!='play')return
+if(joy&&g.roll<=0){let u=joy.u-joy.x,w=joy.v-joy.y,f=d*(g.chill>0?.54:1)*Math.min(244,(168+v[9]*25+v[23]*8+(g.quick>0?75:0)+g.v[74]*50)*(g.v[73]?.85:1))/Math.max(30,Math.hypot(u,w));g.x=lim(g.x+u*f,17,373);g.y=lim(g.y+w*f,86,642);if(Math.abs(u)>2)g.dir=Math.sign(u)}
+if(g.help&&g.t>7){clear();mode='drawHelp';return}
+if(g.t>=45+g.event*63&&g.event<2){eventStart();return}
+if(g.t>=(g.rule==3?170:150)&&!g.boss){g.inv=2;g.haz=[];g.e=[];g.shots=[];if(g.rule==3)g.points+=300;g.boss=true;spawn(3,true);say(bosses[idx]+'  出现了！')}
+if(g.spawn<=0&&g.e.length<36){spawn(Math.floor(randomGame()*Math.min(10,3+g.t/6)));g.spawn=g.boss?3.6:idx==0&&g.t<25?1.9:Math.max(.35,1.16-g.t*.005-idx*.034-g.round*.08);g.spawn/=freq[g.diff]*(owns(2)?1.22:1)};if(old<110&&g.t>=110)g.spawn=5
+let target=g.e.filter(o=>!(idx==4&&o.k==0&&o.h<=1)).reduce((a,b)=>!a||dist(b,g)<dist(a,g)?b:a,null)
+fight(d,target);companions(d)
+if(v[2]&&g.spin<=0){g.spin=(5-v[2]*.6)/(1+v[5]*.28);g.wave=.42;for(let o of g.e)if(dist(o,g)<115+v[7]*35){hurt(o,3+v[2]);o.stun=unlock(1)?1.8:.35;o.vx=(o.x-g.x)*3;o.vy=(o.y-g.y)*3}}
+g.wave=Math.max(0,(g.wave||0)-d)
+g.walls=g.walls.filter(w=>w.hp>0&&(w.t-=d)>0)
+for(let o of g.e){
+o.age+=d;o.hit-=d;o.stun-=d
+let a=Math.atan2(g.y-o.y,g.x-o.x),speed=o.b?37:42+idx*3+Math.min(38,g.t*.19)
+;[a,speed]=tick(o,d,a,speed);if((o.k==1||o.b&&(idx==0||idx==3))&&o.stun<=0){let phase=o.age%(o.b?5:3.8);if(phase<1.2)o.aim=a;else if(phase<1.95){speed=0;o.warn=true}else if(phase<2.62){speed=292;a=o.aim||0;o.warn=false}};[a,speed]=newEnemy(o,d,a,speed);speed*=vel[g.diff]*(1-v[62]*.07);if(g.ice>0)speed=0;
+if(o.stun>0){o.x+=o.vx*d;o.y+=o.vy*d;o.vx*=Math.pow(.03,d);o.vy*=Math.pow(.03,d)}
+else{o.x+=cos(a)*speed*d;o.y+=sin(a)*speed*d}
+o.x=lim(o.x,8,382);o.y=lim(o.y,time<until?136:104,642)
+if(!(o.lock>g.t))outer:for(let w of g.walls)for(let i=1;i<w.p.length;i++){let p=nearest(o,w.p[i-1],w.p[i]),l=dist(o,p);if(w.hp>0&&l<o.r+3){w.hp--;g.blocks++;o.lock=g.t+.32;o.stun=.43;o.warn=false;let f=(205+v[10]*65)/(l||1);o.vx=(o.x-p.x)*f;o.vy=(o.y-p.y)*f;if(v[3]||idx==4&&o.k==0)hurt(o,1+v[3]*2+(unlock(2)?5:0),true);burst(p);break outer}}
+if(o.stun>0&&o.k==1)for(let z of g.e)if(z!=o&&dist(z,o)<32&&!z.stun){hurt(z,4);z.stun=.3}
+for(let j=0;j<v[6];j++)if(dist(ring(j),o)<o.r+10&&o.hit<=0)hurt(o,unlock(3)?4:2)
+if(o.h>0&&dist(g,o)<o.r+10&&o.stun<=0){damage(o.elite?elites[idx][o.elite-1]:o.b?bosses[idx]:glyphs[idx][o.k]+' 怪');o.stun=.42;o.vx=-180*cos(a);o.vy=-180*sin(a)}
+}
+g.spare=[];let moving=g.shots;g.shots=[];let live=moving.filter(s=>{if(s.life<=0)return false;s.x+=s.u*d;s.y+=s.v*d;s.life-=d;if(s.bounce>0&&(s.x<6||s.x>384||s.y<90||s.y>652)){if(s.x<6||s.x>384)s.u*=-1;if(s.y<90||s.y>652)s.v*=-1;s.bounce--;s.pow+=g.route==2?.8:.4;if(g.route==1&&!s.split){s.split=true;g.spare.push({x:s.x,y:s.y,u:s.u*.86+s.v*.27,v:s.v*.86-s.u*.27,life:1})}}if(s.bad){if(dist(s,g)<18){damage("红色飞弹");return false}for(let w of g.walls)for(let i=1;i<w.p.length;i++)if(w.hp>0&&dist(s,nearest(s,w.p[i-1],w.p[i]))<9){w.hp--;g.blocks++;if(idx==2){s.bad=false;s.u*=-2;s.v*=-2;burst(s);return true}return false}}
+else for(let o of g.e)if(o.h>0&&dist(o,s)<o.r+6){if(s.touched?.some(t=>t.id===o.uid&&g.t-t.t<.28))continue;o.uid??=++g.serial;(s.touched??=[]).push({id:o.uid,t:g.t});if(s.pool)pool(o);extraHits(o);if(g.w==7&&g.route==1)for(let z of g.e.slice())if(z!=o&&dist(z,o)<58)hurt(z,1);hurt(o,(s.pow||0)+(unlock(0)?2:1)+v[12]+(unlock(4)?2:0));g.ink=Math.min(maxInk(),g.ink+v[16]*(unlock(7)?3:1));return s.pierce-->0}return s.life>0});g.shots=live.concat(g.shots);g.shots=g.shots.concat(g.spare).filter(s=>!s.bad).slice(-100).concat(g.shots.filter(s=>s.bad));g.spare=[]
+g.loot=g.loot.filter(p=>{let l=dist(g,p);if(l<25){if(p.k==2){if(++g.letters>=3){g.letters=0;g.quick=7;say('RUN！加速 7 秒')}}else if(p.k)g.ink=Math.min(maxInk(),g.ink+42);else g.xp+=(p.xp||2)*Math.min(1.5,1+(owns(2)?.5:0)+v[21]*.25+(unlock(11)?.25:0)+(g.rule==1?.25:0));beep(525+g.xp%8*58);return false}if(l<(g.rule==1?68:105)+v[70]*45+(owns(8)?90:0)+v[7]*45){p.x+=(g.x-p.x)*d*7;p.y+=(g.y-p.y)*d*7}return true})
+fx=fx.filter(p=>{p.x+=p.u*d;p.y+=p.v*d;return (p.t-=d)>0})
+if(g.h<=0&&!g.diff&&!g.revived){g.h=3;g.revived=true;g.inv=4;say('春游复活！')}if(g.h<=0&&v[29]&&!g.used){g.h=unlock(14)?g.max:2;g.inv=4;g.used=1;say('补考通过！')}if(g.h<=0)return finish(false)
+if(g.e.some(o=>o.b&&o.h<=0)){g.points+=500;if(style!=1)return finish(true);g.round++;g.shop=0;g.paper=false;g.box=null;g.crate=false;g.pad=null;g.lastKill=-5;g.boss=false;g.t=0;g.nextNotice=0;g.drops=[];g.pools=[];g.healAt=0;g.event=0;g.haz=[];g.e=[];g.shots=[];g.h=Math.min(g.max,g.h+1);say('第 '+(g.round+1)+' 轮！')}
+g.e=g.e.filter(o=>o.h>0);award(false)
+if(g.xp>=need())level()
+if(Math.floor(old/5)!=Math.floor(g.t/5))checkpoint()
+}
+function damage(source='红色预警'){if(g.inv>0||g.guard>0)return;g.inv=(idx==0&&g.t<35?2.75:1.5)+g.v[19]*.4+(unlock(10)?1:0);if(g.v[11]&&g.shield<=0){g.shield=(18-g.v[11]*3)/(1+.28*g.v[5]);say('墨镜保住了！');return}if(owns(3))g.inv++;g.cause=source;g.h--;g.injuries++;shake=.19;freeze=.06;g.rage=g.v[27]*2;nova(g,6,170);burst(g,R);say('哎呀！');beep(125)}
+function enemy(o,id){let {x:a,y:b,r,k}=o
+if(!o.b&&o.h>0&&o.h<o.max&&o.max>3){line([a-14,b+r+8,a+14,b+r+8],L,3);line([a-14,b+r+8,a-14+28*o.h/o.max,b+r+8],R,3)}if(o.b&&o.safe>g.t)oval(a,b,44,44,'#cde9ff66',B);if(o.elite)star(a,b-32,12);if(o.warn)line([a,b,a+210*cos(o.aim||0),b+210*sin(o.aim||0)],'#ee77777a',10);if(o.armor)oval(a,b,23,24,0,B,3);if(o.elite)txt(elites[id][o.elite-1],a,b-46,13,R);else if(o.mod>=0)txt(traits[o.mod],a,b-26,11,R)
+at(a,b,()=>{
+if(o.hit>0)x.scale(1.19,.79);line([-12,12,-15,21,-20,21]);line([10,12,14,20,19,20])
+if(o.b&&id==4){path([-23,0,-9,-14,9,-14,23,0,9,14,-9,14],W);oval(0,0,9,9,R);oval(1,0,5,5,D);return}if(o.b&&id==3){oval(0,0,19,19,W);oval(-14,-17,8,5,Y);oval(14,-17,8,5,Y);line([-6,-9,0,0,9,-7],R,2)}else if(o.b&&id==2){box(-22,-17,44,34,L);line([-18,-6,-12,-6,-7,-14,0,0,8,-13,14,-6,18,-6],B,1.6)}else if(o.b){if(id==1){line([10,-18,22,-33]);oval(22,-33,2,2,R)}if(id==5)boy(0,0,.43,'cool');else{box(-19,-20,38,40,o.hit>0?W:L);box(-15,-16,30,14);txt(['99','FM','Ω','7:00','×'][id],0,-9,10,R);for(let j=-10;j<=10;j+=10)oval(j,12,2,2,B)}}
+else if(k==1&&id==0){box(-21,-13,42,26,'#ffceca');box(-20,-13,15,26,L)}
+else{if(k==4)box(-17,-17,34,34,W);else if(k==3)path([0,-23,20,13,-20,13],W);else oval(0,0,16,17,o.hit>0?W:k==6?L:W);if(k==5)oval(0,0,21,21,0,B,1);txt(glyphs[id][k],0,-6,17,k==2?R:B)}
+line([-9,1,-4,4],D,2.7);line([9,1,4,4],D,2.7);line([-3,9,0,7,3,9])
+},k==1?-.35:sin(time*7+a)*.12,r/18)}
+function track(p,k){if(p.length>1)line(p.flatMap(a=>[a.x,a.y]),k,4)}
+function battle(){
+x.save();if(shake>0)x.translate(rr()*shake*47,rr()*shake*47);field()
+for(let p of g.loot)p.k==2?txt('RUN'[g.letters],p.x,p.y,20,B):p.k?oval(p.x,p.y,6,8,B):star(p.x,p.y,9)
+for(let w of g.walls)track(w.p,w.t<.6?'#779bea':B)
+track(stroke,B);if(g.box){box(g.box.x-23,g.box.y-12,46,25,Y);txt('笔盒',g.box.x,g.box.y,13)}if(g.pad&&g.pad.t<g.t){oval(g.pad.x,g.pad.y,20,12,L,B);txt('弹',g.pad.x,g.pad.y,13,B)}
+for(let o of g.e)enemy(o,idx)
+for(let p of g.shots)oval(p.x,p.y,p.bad?6:5,p.bad?6:5,p.bad?R:W,p.bad?R:B)
+for(let p of fx)line([p.x,p.y,p.x+p.u*.06,p.y+p.v*.06],p.k)
+if(g.wave)oval(g.x,g.y,(115+g.v[7]*35)*(1-g.wave/.45),(115+g.v[7]*35)*(1-g.wave/.45),0,B)
+for(let j=0;j<g.v[6];j++){let p=ring(j);star(p.x,p.y,12)}
+if(g.inv>0||g.v[11]&&g.shield<=0)oval(g.x,g.y,34,34,'#78bfff25',B)
+boy(g.x,g.y,.46,g.rage>0?'cool':g.h==1?'sad':g.inv>0?'shock':g.kill>24?'cool':'run',g.dir||1,!!joy);paintTools()
+if(joy){oval(joy.x,joy.y,31,31,'#507bbc12','#769aca');oval(joy.u,joy.v,13,13,'#96b8ef77',B)}
+overlay();x.restore();hud();toast()
+box(0,664,390,70,W,B);txt(weapon[g.w]+' · '+g.cash+'币',79,680,14);txt('墨 '+Math.floor(g.ink)+(g.w==2?'   芯 '+g.lead:''),78,702,13,B);line([20,719,140,719],L,6);line([20,719,20+120*lim(g.ink/(maxInk()),0,1),719],B,5);btn(g.charges?'冲刺 ×'+g.charges:Math.max(0,Math.max(1.65,3-g.v[41]*.47-(owns(6)?1:0))-g.recover).toFixed(1)+' 秒',209,695,97,48,dash,!!g.charges)
+btn(pen?'取消  '+Math.max(0,deadline-time).toFixed(1):'✎  画线',322,695,104,46,()=>{if(pen){clear();return}if(g.ink<6)return say('墨水快用完啦');clear();pen=true;deadline=time+2},true)
+if(pen&&!stroke.length)txt('画直线反弹 · 画圆护体 · 折线放电',195,625,17,B)
+}
+function modal(title){x.fillStyle='#24376055';x.fillRect(0,0,390,730);box(23,131,348,479,L);box(19,124,348,479);at(195,125,()=>box(-52,-13,104,26,'#ffe594cf','#ebcc68'),-.06);txt(title,195,177,26,B,-.04)}
+function rows(a,y=236){a.forEach((t,i)=>txt(t,195,y+i*37,16))}
+function back(){mode='home';clear()}
+function render(){
+seed=14+Math.floor(time*6)%3;buttons=[];paper();if(mode=='build'){let a=cards.flatMap((n,i)=>g.v[i]?[n+' ×'+g.v[i]]:[]).concat(g.relic.map(i=>'★ '+goods[i]));txt('我的文具袋',195,73,29,B);txt(g.route?routes[g.w][g.route-1]:weapon[g.w],195,121,19);txt(rules[g.rule],195,158,14,B);a.slice(tab*20,tab*20+20).forEach((n,i)=>txt(n,108+i%2*172,212+Math.floor(i/2)*38,15));if(a.length>20)btn('翻页',195,606,115,37,()=>tab=(tab+1)%Math.ceil(a.length/20));btn('回到复盘',195,675,158,43,()=>{tab=0;mode='report'},true);return}if(mode=='journal')return journal();if(mode=='report')return report();if(mode=='equip')return equip();if(mode=='shop')return shop();if(mode=='branch')return branch();if(mode=='paper')return surprise();if(special())return
+if(['home','record','confirm','help'].includes(mode))home();else battle()
+if(mode=='home'||mode=='play')return
+buttons=[]
+if(mode=='ready'){txt('准备  '+Math.ceil((deadline-time)*2),195,310,32,B);return}
+if(mode=='level')return skillMenu()
+if(mode=='event'){mini();return}
+let title={help:'小白的逃跑手册',record:'冒险记录',confirm:'重新开跑？',teach:'救救我！',drawHelp:'借我一支笔！',pause:'课间休息',lost:'被擦掉啦…',win:'逃出来啦！'}[mode];modal(title)
+if(mode=='pause'){let z=cards.filter((t,i)=>g.v[i]).concat(g.relic.map(i=>'★'+goods[i]));txt((g.route?routes[g.w][g.route-1]:weapon[g.w])+' · '+levels[g.diff],195,220,17,B);txt('' +rules[g.rule]+ '',195,252,14);for(let i=0;i<5;i++)txt(z.slice(tab*15+i*3,tab*15+i*3+3).join('  '),195,284+i*27,14);if(z.length>15)btn('翻页',195,424,90,31,()=>tab=(tab+1)%Math.ceil(z.length/15));btn('接着跑',195,485,210,48,resume,true);btn('存档回封面',195,554,175,41,back);return}
+boy(195,299,1.11,mode=='lost'?'sad':mode=='win'?'joy':'shock')
+if(mode=='teach'||mode=='drawHelp'){let f=mode=='teach';rows(f?['按住空白处拖动，带我跑！','自动攻击，冲刺能弹回红弹！']:['点右下角「画线」，时间会变慢。','划一笔，松手就能弹飞橡皮擦！'],407);btn(f?'出发！':'试着画一笔',195,534,201,51,()=>{mode='play';if(!f){g.help=false;meta.learn=true;g.inv=3;spawn(1);pen=true;deadline=time+2;checkpoint()}},true);return}
+if(mode=='confirm'){rows(['另开一局会替换当前进度。'],409);btn('返回',111,521,126,47,back);btn('重新开始',266,521,140,47,()=>{if(idx>meta.open)idx=meta.open;mode='equip'},true);return}
+txt(g.end===0?'后来，纸上多了两双脚印。':g.end===1?'那扇门外，是另一页春天。':(g.route?routes[g.w][g.route-1]:weapon[g.w])+' · '+(g.perfect>=5?'闪避天才':g.parry>=8?'弹幕邮差':g.high>=30?'连击学霸':'涂鸦新星'),195,365,16,B);txt('击退 '+g.kill+'    闪避 '+g.perfect+'    弹反 '+g.parry+'    连击 '+g.high,195,398,15);txt('成绩 '+(mode=='lost'?(g.t>100?'B':'C'):g.h==g.max?'S+':g.perfect>2?'S':'A')+'    得分 '+g.points+'    最高 '+meta.best,195,433,17,R);txt(mode=='lost'?'最后一击 · '+g.cause:levels[g.diff],195,465,14)
+btn('回封面',106,525,118,47,back);btn(mode=='win'&&style==0&&idx<5?'翻到下一页':'再来一局',259,525,152,47,()=>{if(mode=='win'&&style==0&&idx<5)idx++;mode='equip'},true);btn('复盘  ·  新成就 '+g.newBadges.length+' 项',195,576,216,32,()=>mode='report')
+}
+function pos(e){let a=c.getBoundingClientRect();return{x:(e.clientX-a.left)*390/a.width,y:(e.clientY-a.top)*730/a.height}}
+let intro=0,shake=0,freeze=0,pops=[],page=0,style=0,hitAt=0,beatAt=0,beat=0,trackId=-1,art=0
+Object.assign(meta,{music:meta.music??true,sfx:meta.sfx??true,haptic:meta.haptic??false,skin:meta.skin||0,book:meta.book||{},runs:meta.runs||0,total:meta.total||0})
+let scarves=['#2856ae','#d94b62','#18988a','#7646ba','#283455','#c98819','#4179aa','#ae5d85','#4232a1','#237771']
+let story=[
+['下课铃响了。你刚准备合上作业本，','纸角传来一个很小的声音。','「喂，先别合上！那个 8 在追我！」','击碎 8 会分裂。躲开函数红线。'],
+['耳机里传来一声试音。','小白把围巾系紧了一点。','「这回我听清了，它说 RUN！」','看四拍提示躲音符，收集 R、U、N。'],
+['实验记录的最后一行写着，','“误差可能来自一个会动的小人。”','「我才不是什么误差！」','避开引力井，画线反射红色光点。'],
+['凌晨两点，宿舍终于熄灯了。','有一只闹钟还睁着眼睛。','「我睡着了。真的。别按那个键！」','视野变暗时，靠近台灯恢复生命。'],
+['交卷前，红笔把试卷翻了个遍。','最后，它在小白身边写下了 59。','「帮我补上最后一笔吧！」','用笔迹消灭 59，避开移动的批改线。'],
+['这里没有横线，也没有页码。','纸的另一头站着一个黑色的我。','「你会给他也画一条围巾吗？」','墨迹保留更久，小心影子模仿你的路径。']]
+let glyphs=[['8','1','∫','+','×','0','∞'],['A','!','S','O','B','C','?'],['−','↗','λ','+','Ω','N','π'],['Z','!','蚊','铃','梦','灯','困'],['59','笔','卷','分','错','眼','？'],['墨','影','～','·','双','空','谎']]
+let song=['0479742357542024','0247457907425420','047b974254279742','0754274927541024','0475242074520242','0245749797542420','079b974552470420','024579b975420242','0479742074797452','0245421075421020','075247902479b974']
+function note(f,len=.16,vol=.04,w='sine',end=0,off=0){
+if(!ac||!sound||document.hidden)return
+let t=ac.currentTime+off,o=ac.createOscillator(),a=ac.createGain();o.type=w;o.frequency.setValueAtTime(f,t);if(end)o.frequency.exponentialRampToValueAtTime(end,t+len);o.connect(a);a.connect(ac.destination);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(vol,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o.stop(t+len+.01)}
+function beep(f=480){if(meta.sfx)note(f,.12,.035,'triangle',f*1.22)}
+function music(){
+if(!ac||!sound||!meta.music||document.hidden||mode=='pause')return
+let m=mode=='win'?8:mode=='lost'?9:mode=='event'?10:mode=='home'||!g||['help','record','options','confirm'].includes(mode)?0:g.boss?7:g.id+1
+if(trackId!=m){trackId=m;beat=0;beatAt=time}
+if(time<beatAt)return
+let period=30/[92,120,128,136,88,150,80,160,110,78,144][m]*(pen?1.6:1),i=beat++%16
+beatAt=time+period
+let f=261.63*2**(([0,2,5,0,-3,4,-5,-2,5,-4,3][m]+parseInt(song[m][i],16))/12)
+if(i%4!=3||m==7)note(f*(i%3?1:2),period*1.55,.038,m%2?'triangle':'sine')
+if(i%4==0)note(f/2,.53,.055,'triangle')
+if(m&&g&&(g.t>32||m==7||m==2)&&i%2==0)note(130,.115,.06,'sine',45)
+if(g&&g.combo>=10&&i%2)note(f*1.5,.13,.021)
+if(g&&g.h==1&&i%4==0)note(86,.25,.075,'sine',42)
+}
+function impact(o,n,heavy=false){
+let u=Math.atan2(o.y-g.y,o.x-g.x)
+if(!o.b){o.x+=cos(u)*5;o.y+=sin(u)*5}
+if(hitAt<time){hitAt=time+.055;if(meta.sfx){note(heavy?180:480,.085,.061,'triangle',75);note(980,.052,.019,'square',260)}}
+if(heavy){shake=.11;freeze=.036;if(meta.haptic&&navigator.vibrate)navigator.vibrate(15)}
+pops.push({x:o.x,y:o.y,t:time,str:heavy?'啪！'+Math.ceil(n):'−'+Math.ceil(n),c:heavy?R:B})
+}
+function onKill(o){if(unlock(35)&&g.kill%20==0)g.refresh++;if(g.kill===5)say('我好像有点会了！');if(g.kill===35)say(['原来 8 里面真的有两个 0！','听清了，这次真的听清了！','看吧，学物理有用！','嘘，隔壁睡了。','还剩几道题呀？','我好像来过这里。'][idx]);;if(g.kill%2==0)g.cash+=unlock(33)?2:1;if(g.v[68]&&g.kill%20==0){g.max++;g.h++}
+g.combo=g.t-g.lastKill<3.2?g.combo+1:1;g.lastKill=g.t;g.high=Math.max(g.high,g.combo);g.points+=Math.min(20,g.combo)
+if(g.combo%10==0){g.rage=3;g.ink+=10;say(g.combo+' 连击！超常发挥');beep(990)}
+if(o.elite){g.elites++;if(unlock(34)){g.max++;g.h=g.max}g.h=Math.min(g.max,g.h+1);g.points+=100;say('精英击退！奖励一颗心')}
+if(!o.b&&o.k==0&&idx==0&&g.e.length<34){for(let j of [-1,1]){spawn(5);Object.assign(g.e.at(-1),{x:o.x+18*j,y:o.y,h:2,max:2,r:12,stun:.38,vx:j*90})}}
+if(idx==1&&g.kill%4==0)g.loot.push({x:o.x+18,y:o.y,k:2})
+if(g.v[17]&&g.kill%Math.max(4,14-g.v[17]*3-(unlock(8)?3:0))==0)g.h=Math.min(g.max,g.h+1)
+if(g.v[22]&&g.kill%4==0)nova(o,4+g.v[22],130)
+if(unlock(12)&&g.kill%7==0)g.ink+=25
+}
+function nova(o,n,s,enemy=false,angle=0){for(let j=0;j<n;j++){let t=angle+2*P*j/n;g.shots.push({x:o.x,y:o.y,u:cos(t)*s,v:sin(t)*s,bad:enemy,life:enemy?5:1.4})}}
+function danger(x1,y1,x2,y2,delay=.94){if(g.haz.length>=220)return;g.haz.push({a:{x:x1,y:y1},b:{x:x2,y:y2},t:delay})}
+function bossMove(o){
+let ph=o.h/o.max<.33?2:o.h/o.max<.67?1:0
+if(ph!==o.phase){o.phase=ph;say([['加法！','乘法！','ERROR！'],['试音','双声道','倍速播放'],['正弦波','方波','高频振荡'],['再睡五分','响铃中','稍后再响'],['开始阅卷','扣分！','交卷！'],['你好。','我也会画。','别合上书。']][idx][ph])}
+o.next=o.age+4.1-ph*.65;if(g.diff>=2)nova(o,3+g.diff,90,true,o.age);if(g.diff==4&&ph==2)o.next-=.7;if(g.diff==4&&o.h<o.max*.17){o.next=o.age+1.65;exam((idx+1)%6);if(!o.final){o.final=true;say('隐藏题 · 最后的 17%')}}
+let a=Math.atan2(g.y-o.y,g.x-o.x)
+if(idx==0){exam(0);if(ph==2&&o.age%2>1)exam(0,2.32);nova(o,5+ph,86,true,a)}
+if(idx==1){for(let i=0;i<=ph;i++)nova({x:50+i*145,y:124},6,85+ph*14,true,a)}
+if(idx==2){for(let i=0;i<2+ph;i++)danger(0,g.y+(i-1)*90,390,g.y+(i-1)*90+sin(o.age)*82);nova(o,5,110,true)}
+if(idx==3){nova(o,9+ph*3,72,true,a);if(ph)nova(o,7,123,true,a+.25)}
+if(idx==4){danger(g.x,85,g.x,665);danger(0,g.y,390,g.y);if(ph)spawn(0);if(ph==2)nova(o,8,90,true)}
+if(idx==5){let q=g.trail.slice(-28);for(let i=1;i<q.length;i+=3){let a=q[i-1],b=q[Math.min(i+2,q.length-1)];danger(a.x,a.y,b.x,b.y)}nova(o,6+ph*2, ninety(),true,a)};if(idx>0&&ph&&o.age%2<1)exam(idx)
+}
+function ninety(){return 90}
+function tick(o,d,a,s){
+if(o.b){if(o.age>=o.next)bossMove(o);return [a,s]}
+let k=o.k,l=dist(o,g)
+if(idx==0&&g.t<25)s*=.68;if(k==0&&idx==2)a+=.6
+if(k==0&&idx==1)s*=.4+1.6*Math.max(0,sin(g.t*P*128/60))
+if(k==2)a+=sin(o.age*(idx+3))*1.07
+if(k==3){s*=l<160?-.32:.72;if(o.age>o.next){o.next+=3.8;nova(o,idx+4,75,true,a)}}
+if(k==4){s*=.53;if(o.age>o.next&&g.e.length<24){o.next+=5;spawn(2);let z=g.e.at(-1);z.x=o.x;z.y=o.y;z.stun=.5}}
+if(k==5){if(idx==0){a+=.7*sin(o.age*3);s=69}else if(l<151){g.x+=cos(a)*d*31;g.y+=sin(a)*d*31}}
+if(k==6){a+=cos(o.age*2)*1.42;s*=1.22;if(o.age>o.next){o.next+=4.2;danger(o.x,o.y,o.x+500*cos(a),o.y+500*sin(a))}}
+if(o.elite)s*=1.19;if(k==2&&g.trail.length>5&&l>95){let q=g.trail.at(-5);a=Math.atan2(g.y-o.y+lim((g.y-q.y)*1.7,-92,92),g.x-o.x+lim((g.x-q.x)*1.7,-92,92))}
+if(k==7&&o.age>o.next){o.next+=5;danger(o.x,o.y,o.x+650*cos(a),o.y+650*sin(a),1.15)}
+if(k==4&&o.age>(o.heal||4)){o.heal=o.age+5;for(let z of g.e)if(z!=o&&!z.b&&dist(z,o)<106)z.h=Math.min(z.max,z.h+1)}
+return [a,s]}
+function environment(d,old){
+g.rage-=d;g.guard-=d;g.quick-=d;g.ice-=d;g.idle=joy?0:g.idle+d
+if(g.t-g.lastKill>3.2)g.combo=0
+if(Math.floor(old*10)!=Math.floor(g.t*10)){g.trail.push({x:g.x,y:g.y});if(g.trail.length>35)g.trail.shift()}
+if(old<30&&g.t>=30){say('小测突袭！');for(let i=0;i<(g.diff<2?3:5);i++)spawn(i)}
+if(old<(g.diff>=2?59:75)&&g.t>=(g.diff>=2?59:75)){for(let j=0;j<(g.diff>2||g.rule==4?2:1);j++){spawn(1);Object.assign(g.e.at(-1),{elite:g.diff>2?j+1:1+Math.floor(randomGame()*2),r:30,h:(55+idx*8)*life[g.diff],max:(55+idx*8)*life[g.diff]})}say('课代表来啦！')}
+if(old<135&&g.t>=135){say('最后一波！');for(let i=0;i<6;i++)spawn(i)}
+if(Math.floor(old/12)!=Math.floor(g.t/12)&&!g.boss){exam(idx==5&&g.exam%2?Math.floor(randomGame()*5):idx);if(g.diff>=2&&g.t>55)exam(idx,2.6)}
+
+
+
+
+
+
+g.haz=g.haz.filter(z=>{z.t-=d;if(z.t<=0&&dist(g,nearest(g,z.a,z.b))<14)damage(z.label||names[idx]+' · 场地');return z.t>-.24})
+if(idx==2&&g.t%14>8){let a=Math.atan2(355-g.y,195-g.x);g.x+=cos(a)*43*d;g.y+=sin(a)*43*d}
+if(idx==3&&g.t%17>9&&dist(g,{x:70,y:190})<45&&g.lamp!=Math.floor(g.t/17)){g.lamp=Math.floor(g.t/17);g.h=Math.min(g.max,g.h+1);say('台灯充电 +1')}
+g.x=lim(g.x,18,372);g.y=lim(g.y,108,639)
+if(g.v[13]&&Math.floor(old/6)!=Math.floor(g.t/6))nova(g,5+g.v[13]*3+(unlock(5)?8:0),250)
+if(g.v[18]&&Math.floor(old/8)!=Math.floor(g.t/8))g.ice=.5+g.v[18]*.4+(unlock(9)?1.3:0)
+if(g.v[26]&&Math.floor(old/9)!=Math.floor(g.t/9))g.loot.push({x:g.x+25,y:g.y,k:1})
+}
+cards.push('重磅纸团','星星雨','穿透笔芯','批改红笔','吸墨纸','小面包','冰汽水','铁头功','快写笔','抢答','爆米花','奶茶','速算','打瞌睡','蓝墨礼包','红温','橡皮炸弹','补考券')
+desc.push('纸团伤害 +1','每六秒环射星弹','多穿透一个目标','暴击概率 +15%','击中敌人回复墨水','每若干次击退回复生命','每八秒冻结敌人','受伤无敌时间延长','画线更省墨','拾取经验增加','每四次击退引发弹幕','提高射速与跑速','连击得分翻倍','站定一秒加快回墨','每九秒赠送墨滴','受伤触发红温连发','画线落笔震伤周围敌人','耗尽生命后原地复活一次')
+pairs.push([12,14,'重炮穿透'],[13,22,'流星爆米花'],[15,11,'满分暴击'],[16,20,'无限续墨'],[17,8,'野餐回血'],[18,23,'冰奶茶'],[19,27,'红温护体'],[21,24,'学霸'],[25,26,'梦游'],[28,10,'弹力爆破'],[29,9,'逃课专家'])
+function classify(q){
+let a=q[0],b=q.at(-1),l=0,turn=0,corners=0,flips=0,prev,sign=0,max=0,
+u=Math.min(...q.map(z=>z.x)),v=Math.max(...q.map(z=>z.x)),h=Math.min(...q.map(z=>z.y)),j=Math.max(...q.map(z=>z.y)),p={x:(u+v)/2,y:(h+j)/2}
+for(let i=1;i<q.length;i++){let z=q[i],r=q[i-1];l+=dist(z,r);max=Math.max(max,dist(z,nearest(z,a,b)));if(dist(z,r)<3)continue
+let w=Math.atan2(z.y-r.y,z.x-r.x);if(prev!=null){let t=Math.atan2(sin(w-prev),cos(w-prev));turn+=t;if(Math.abs(t)>.82){corners++;if(sign&&sign!=Math.sign(t))flips++;sign=Math.sign(t)}}prev=w}
+let closed=dist(a,b)<l*.19,kind=l<36||max<9?'线':closed?(l>Math.max(v-u,j-h)*4?'星':corners>=3&&flips?'心':corners>=2?'角':'圆'):Math.abs(turn)>5.6?'旋':flips?'电':corners>=2?'叉':'线'
+return {kind,p}}
+function release(){if(stroke.length>1&&dist(stroke[0],stroke[1])>0){
+let q=stroke,{kind,p}=classify(q),v=g.v
+if(g.walls.length>=2)g.walls.shift();g.walls.push({hp:3+v[51],t:(idx==5?4:2.5)+v[10]+v[51],p:q,kind})
+if(unlock(29))for(let z of g.e.slice())if(dist(z,p)<130)hurt(z,6,true);if(v[54])nova(p,5+v[54]*3,190);if(v[56])g.ice=v[56];if(g.w==7)for(let o of g.e.slice())if(q.some((z,i)=>i&&dist(o,nearest(o,q[i-1],z))<35))hurt(o,6,true);if(kind=='圆')g.guard=3
+if(kind=='心'){if(!v[76]&&g.ink>=25&&!(g.healAt>g.t)){g.h=Math.min(g.max,g.h+1);g.ink-=25;g.healAt=g.t+14}else kind='线'}
+if(kind=='星')nova(p,16,235)
+if(kind=='电')for(let o of g.e.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,5)){hurt(o,4);burst(o)}
+for(let o of g.e.slice()){
+if(kind=='旋'&&dist(o,p)<175){o.vx=(p.x-o.x)*4;o.vy=(p.y-o.y)*4;o.stun=.6}
+if(dist(o,p)<90&&(v[28]||kind=='角'||kind=='叉'))hurt(o,1+v[28]*2+(unlock(13)?5:0)+(kind=='角'?6:kind=='叉'?10:0),true)}
+say(({线:'反弹墙',星:'星落',旋:'漩涡',圆:'守护 3 秒',心:'治愈',角:'爆破',叉:'批改',电:'闪电'})[kind]);beep(530);g.draws++;award(false)
+}clear()}
+function field(){
+if(idx==0)for(let i=27;i<390;i+=27)line([i,82,i,666],'#ccddee88',.7)
+if(idx==1){for(let i=135;i<655;i+=108)for(let j=1;j<=2;j++)line([0,i+j*9,390,i+j*9],'#bfd3e3',.75);txt('RUN'.slice(0,g.letters)+'·'.repeat(3-g.letters),50,113,17,B);for(let i=0;i<4;i++)oval(303+i*16,113,5,5,Math.floor(g.t*128/60)%4==i?Y:L,B,1)}
+if(idx==2){oval(195,355,71,71,0,'#829fc255');if(g.t%14>8){for(let i=0;i<4;i++)oval(195,355,(time*50+i*22)%90,(time*50+i*22)%90,0,'#6484ac85');txt('引力',195,355,17,B)}}
+if(idx==4){line([49,82,49,662],'#f1b8b4');txt('阅 卷',330,186,22,'#ca5f5244',-.32)}
+txt(['','Now listening…','E = mc²','再睡五分钟','得分  _____','你也在这里吗'][idx],193,296,34,'#24468019',-.14)
+for(let p of g.pools)oval(p.x,p.y,p.r,p.r,'#598bdb22','#487fd788',1);warnings()
+}
+function overlay(){
+if(idx==3&&g.t%17>9){let z=x.createRadialGradient(g.x,g.y,62,g.x,g.y,182);z.addColorStop(0,'#17245300');z.addColorStop(1,'#172453da');x.fillStyle=z;x.fillRect(0,80,390,590);oval(70,190,33,33,'#ffda7766',Y);txt('灯',70,190,21,Y)}
+if(g.guard>0)oval(g.x,g.y,37,37,'#ffdf731a',B)
+if(g.combo>=3)txt(g.combo+' 连击',329,145,19,g.combo>9?R:B,-.1)
+pops=pops.filter(p=>time-p.t<.45);for(let p of pops)txt(p.str,p.x,p.y-15-(time-p.t)*65,17,p.c,-.12)
+}
+function hud(){
+x.fillStyle=W;x.fillRect(0,0,390,86)
+txt(g.h<=5?'♥'.repeat(Math.max(g.h,0)):'♥ × '+g.h,55,20,17,R);txt(names[idx],179,19,16);txt(g.boss?'决战':Math.ceil((g.rule==3?170:150)-g.t)+' 秒',291,19,15,R)
+btn('Ⅱ',359,23,41,33,pause)
+let o=g.e.find(q=>q.b)
+line([22,46,366,46],L,7)
+if(o){line([22,46,22+344*Math.max(0,o.h/o.max),46],R,7);txt(bosses[idx],280,71,15,R)}
+else{let n=22+344*g.t/(g.rule==3?170:150);line([22,46,n,46],B,6);for(let j of [45,g.diff>=2?59:75,108,135,g.rule==3?170:150])star(22+344*j/(g.rule==3?170:150),46,j<g.t?Y:L);oval(n,46,7,7,Y,B)}
+txt('Lv.'+g.lv,34,70,14,B);line([62,70,184,70],L,6);line([62,70,62+122*Math.min(1,g.xp/need()),70],B,6)
+if(!o)txt(g.rage>0?'超常发挥！':g.quick>0?'RUN！':'★ '+g.points,286,70,16,B)
+if(time<until){let w=Math.min(358,msg.length*16+24);box(195-w/2,91,w,30,W,B);txt(msg,195,106,15,B)}
+}
+function mini(){
+let a=task,k=Math.floor(a.code/4),j=a.code%4,v=['星星','奶茶','闹钟','铅笔'][j],q=['★','茶','铃','笔'][j],t=time-a.at
+modal(['抢救'+v,'寻找'+v,'节拍小考','别碰红笔','按顺序点'][k])
+txt(['点中 4 次移动的'+v,'找出蓝色的「'+q+'」','指针进入黄色区时点一下','只点蓝色，红色会扣分','依次点出 '+['1 2 3 4','R U N !','春 夏 秋 冬','+ − × ÷'][j]][k],195,229,16)
+txt('奖励一颗心和满墨   '+(deadline-time).toFixed(1)+' 秒',195,265,15,B)
+let plus=()=>{beep(630+a.count*95);a.slot=(a.slot+1+Math.floor(randomGame()*3))%4;if(++a.count>=4)eventEnd(true)}
+let miss=()=>{a.count=Math.max(0,a.count-1);beep(110)}
+if(k==0){let u=a.x+21*sin(t*3+j),w=a.y+16*cos(t*4);oval(u,w,32,32,L,B);txt(q,u,w,23,B);buttons.push({a:u,b:w,w:77,h:77,fn:()=>{a.x=97+randomGame()*190;a.y=332+randomGame()*152;plus()}})}
+if(k==1||k==4){let order=['1234','RUN!','春夏秋冬','+−×÷'][j];for(let i=0;i<4;i++){let n=(i+j+1)%4;btn(k==1?(a.slot==i?q:['☆','水','钟','本'][j]):order[n],127+i%2*135,352+Math.floor(i/2)*103,104,74,()=>{if((k==1?a.slot==i:n==a.count))plus();else miss()})}}
+if(k==2){let u=195+sin(t*4+j)*130;line([58,367,332,367],B);line([141,367,249,367],Y,19);oval(u,367,9,13,B);btn(q+'  敲一下',195,456,190,54,()=>{if(Math.abs(u-195)<58&&(!a.last||time-a.last>.38)){a.last=time;plus()}else miss()},true)}
+if(k==3){let good=(Math.floor(t*2.1)+j)%3!=1;oval(195,399,67,67,good?L:'#fee1e0',good?B:R);txt(good?q:'×',195,399,34,good?B:R);buttons.push({a:195,b:399,w:140,h:140,fn:()=>{if(!good)miss();else if(a.last!=Math.floor(t*2.1)){a.last=Math.floor(t*2.1);plus()}}})}
+txt(a.count+' / 4',195,555,20,B)}
+function special(){
+if(mode=='intro'){let z=time-intro;txt('第 0'+(idx+1)+' 页   /   '+names[idx],195,103,21,B);star(85,207,14);star(290,286,10);boy(195,261,1.48,z>2?'shock':'run',1,false)
+story[idx].forEach((l,i)=>{if(z>i*.9)txt(l.slice(0,Math.ceil((z-i*.9)*24)),195,400+i*39,i==3?15:17,i>=2?B:D)});txt(rules[g.rule],195,552,14,B)
+btn(z>3?'翻开这一页  ›':'跳过旁白  ›',195,622,214,54,()=>{mode=g.help?'teach':'play';say(story[idx][3])},true)
+return true}
+if(mode=='ending'){boy(195,212,1.24,'sad');rows(['他没有再向我跑来。','他只是低头看着我的围巾。','「你打算怎么画最后一笔？」'],367);for(let i=0;i<2;i++)btn(['画一条围巾','画一扇门'][i],195,535+i*70,224,47,()=>{g.end=i;meta.book['end'+i]=1;finish(true)},!i);return true}
+if(mode=='options'){modal('课桌抽屉');txt('点按切换模式',195,376,12,B);['music','sfx','haptic'].forEach((k,i)=>btn(['音乐','音效','振动'][i]+'   '+(meta[k]?'开':'关'),195,234+i*55,230,40,()=>{meta[k]=!meta[k];keep()},meta[k]))
+btn(['章节冒险','无尽课堂','每日挑战'][style],195,410,228,43,()=>{style=(style+1)%3;if(style==2)idx=day()%6})
+btn('围巾 '+(meta.skin+1)+' / '+Math.min(10,1+Math.floor(meta.total/40))+'   换色',195,465,228,39,()=>{meta.skin=(meta.skin+1)%Math.min(10,1+Math.floor(meta.total/40));keep()})
+txt('每击退 40 个解锁一色 · 共 10 色',195,507,13,B);btn('完成',195,555,170,40,back,true);return true}
+if(mode=='record'||mode=='help'){
+modal(mode=='record'?'冒险日记':'随身笔记')
+let pages=mode=='record'?[['历史最高 '+meta.best+'   通关 '+meta.win+' 次','累计击退 '+meta.total+' 个','最长连击 '+(meta.high||0),'累计画线 '+(meta.draws||0)+' 次','已获纪念章 '+Object.keys(meta.medals).length+' / 12'],...Array.from({length:8},(_,i)=>pairs.slice(i*5,i*5+5).map(p=>cards[p[0]]+' + '+cards[p[1]]+' → '+p[2]))]:[['拖动移动，文具会自动攻击','靠近星星升级，蓝色墨滴补墨','上方长条记关卡，下方短条记经验','红线预警，实线生效时避开','45 秒小测，约 1 分精英，150 秒首领','连续击退 10 个可短暂强化','暂停可存档，抽屉切换模式','每日挑战按日期固定初始随机种子'],['右手冲刺 · 左手持续拖动','单手可双击空白处冲刺','冲刺擦过红弹可触发完美闪避','第 5 级选择文具进化','每局可刷新三次，排除两项','便签标注品质，金色是可合体组合','每组新合体额外增加伤害和攻速','路过笔盒领零钱，踩弹簧有护盾'],['点画线，慢动作内一笔画完','直线反弹，圆圈护体，三角爆破','折线闪电，螺旋聚怪，星形发弹','心形回血消耗 25 墨，冷却 14 秒','交叉折笔打出批改伤害','形状按轨迹估算，最多两道墙','函数实线要走位或冲刺避开','物理课能将光点反射回去'],story.map((l,i)=>names[i]+' · '+l[3].split('，')[0])]
+let z=pages[page%pages.length];z.forEach((t,i)=>txt(t,195,222+i*29,15));btn('下一页',124,551,114,43,()=>page++);btn('合上',261,551,114,43,()=>{page=0;back()},true);return true}
+return false}
+function day(){return Math.floor((Date.now()+28800000)/86400000)}
+function randomGame(){if(!g||g.style!=2)return Math.random();g.seed=g.seed*16807%2147483647;return g.seed/2147483647}
+c.onpointerdown=e=>{try{ac??=new AudioContext();ac.resume()}catch{}c.setPointerCapture(e.pointerId);let p=pos(e),b=buttons.find(b=>Math.abs(b.a-p.x)<b.w/2+3&&Math.abs(b.b-p.y)<b.h/2+3);if(!e.isPrimary&&!(b&&mode=="play"&&b.fn===dash))return;if(b){buttons=[];b.fn();beep();return}if(mode!='play')return;who=e.pointerId;if(!pen){if(doubleTap&&time-doubleTap.t<.28&&dist(p,doubleTap)<34){dash();doubleTap=null}else doubleTap={...p,t:time}}if(pen)stroke=[p];else joy={...p,u:p.x,v:p.y}}
+c.onpointermove=e=>{if(who!=e.pointerId||mode!='play')return;let p=pos(e);if(joy){joy.u=p.x;joy.v=p.y}else if(stroke.length){let a=stroke[stroke.length-1],l=dist(p,a);if(l<4)return;let h=Math.min(180-(stroke.len||0),g.ink*(4.5+g.v[20]),l);stroke.len=(stroke.len||0)+h;stroke.push({x:a.x+(p.x-a.x)*h/l,y:a.y+(p.y-a.y)*h/l});g.ink-=h/(4.5+g.v[20]);if(g.ink<.1||stroke.len>=179.99)release()}}
+c.onpointerup=e=>{if(who==e.pointerId){joy=null;if(stroke.length)release()}}
+c.onpointercancel=e=>{if(e.pointerId==who)clear()};document.addEventListener('keydown',e=>{if(e.code=='Space'&&!e.repeat)dash()})
+document.onvisibilitychange=()=>{if(document.hidden&&['play','ready','event'].includes(mode))pause();else if(document.hidden&&['level','shop','branch','paper'].includes(mode))checkpoint()}
+let doubleTap=null,gear=meta.gear??1,diff=meta.diff??1,who=null,ban=false,tab=0,flash=[],lastTalk=-9
+const weapon=['小纸团','木制直尺','自动铅笔','巨型橡皮','圆规','橡皮筋','涂鸦本','蓝色钢笔'],tip=['第五发散射，适合边走边打','正面三连斩，第三击重劈，留意背后','六发穿刺，冲刺立即换芯','锁定蓝圈，稍后砸下。把敌人引进圈里','只有旋转的尖端会命中，保持距离','贴墙弹射，反弹增伤，最多三次','移动积攒灵感，强化追击猫','命中留下墨池，引怪踩墨持续受伤'],levels=['幼儿园春游','普通的一天','突击小测','期末周','明天早八还没复习'],hearts=[6,4,4,3,3],life=[.7,1,1.2,1.45,1.65],vel=[.75,1,1.1,1.2,1.25],freq=[.7,1,1.25,1.5,1.8]
+const routes=[['千纸风暴','压缩纸弹'],['一尺断山','双尺乱舞'],['永动笔芯','贯穿笔锋'],['陨石橡皮','连环橡皮'],['同心圆','偏心圆'],['分裂回弹','动能翻倍'],['涂鸦动物园','巨型猫咪'],['墨海','爆墨']]
+const traits=['巨大','飞毛腿','复生','盗星','冰霜','狂暴','治疗','带电','胆小','增殖','爆裂','铁甲']
+const elites=[['积分巨蛇','象限守卫'],['双声道耳机','长词虫'],['神秘纸箱','牛顿苹果'],['游戏室友','巨型床铺'],['最后一题','密封线'],['昨天的我','墨色漩涡']]
+glyphs=[['8','1','2','+','×','0','∞','3','7','| |'],['A','!','S','O','B','C','I','D','E','Z'],['−','↗','λ','+','Ω','N','π','光','摆','洞'],['Z','鞋','蚊','铃','梦','风','困','面','屏','冷'],['59','笔','卷','分','错','眼','？','AB','√','钟'],['墨','影','～','·','双','空','谎','忆','逆','白']]
+const goods=['永动笔','四叶草','欠交作业','透明胶带','学生证','幸运纸条','时间胶囊','满分卷','放大镜','猫爪印'],benefit=['每秒额外回墨 10','暴击率 +20%','刷怪加快，经验 +50%','受伤后再多无敌 1 秒','后续商品半价','每次升级额外赚 6 枚','冲刺冷却减少 1 秒','满血时攻击伤害 +2','拾取距离增加 90','召唤物额外伤害 +3']
+function owns(i){return g.relic.includes(i)}
+function artTool(n,a,b,s=1,r=0){at(a,b,()=>{
+if(!n){path([-18,-6,-8,-16,9,-14,18,-3,11,15,-9,12],W);line([-15,-6,2,1,9,-12,6,5,11,14],B,1)}
+if(n==1){box(-29,-8,58,16,Y);for(let i=-24;i<29;i+=4)line([i,-6,i,i%12?-2:2],D,1)}
+if(n==2||n==7){box(-23,-6,41,12,n==2?Y:B);path([18,-6,30,0,18,6],W);line([-13,-2,15,-2],W,1);box(-27,-5,6,10,'#ffb6b2')}
+if(n==3){box(-22,-13,44,26,'#f4a4a5');box(-21,-13,24,26,L);line([-16,-3,-4,-3],B)}
+if(n==4){line([-21,-14,15,0,-21,14],D,5);oval(15,0,6,6,Y);line([-10,-4,-10,5],B)}
+if(n==5){line([-21,0,1,0,19,-15,1,0,19,15],B,6);line([19,-15,19,15],R)}
+if(n==6){box(-16,-19,32,38,L);star(2,1,10);for(let i=-12;i<17;i+=7)line([-20,i,-12,i])}
+},r,s)}
+function equip(){
+txt('课 本 大 暴 走',195,39,16,B);txt('今天带哪件文具？',195,84,29,D,-.04);line([79,107,305,100],Y,6)
+weapon.forEach((t,i)=>{let a=65+i%4*87,b=171+Math.floor(i/4)*100;at(a,b,()=>{box(-38,-42,76,85,i==gear?'#fff1ad':W,i==gear?B:D);artTool(i,0,-10,1,-.36);txt(t,0,24,14,i==gear?B:D)},i%2?.025:-.025);buttons.push({a,b,w:78,h:85,fn:()=>gear=i})})
+txt(tip[gear],195,347,16,B);txt('进化   '+routes[gear].join('  /  '),195,379,14)
+txt('挑 战 难 度',195,425,15,B)
+btn('‹',55,469,44,41,()=>diff=(diff+4)%5);btn('›',335,469,44,41,()=>diff=(diff+1)%5)
+txt(levels[diff],195,469,22);txt('♥ × '+hearts[diff]+'    怪物生命 '+Math.round(life[diff]*100)+'%    数量 '+Math.round(freq[diff]*100)+'%',195,514,15,R)
+txt(['自动回血 · 额外复活一次','只有画线、护盾和闪避能防守','提前迎战精英，首领加招','双精英出场，怪物获得词条','全员变异，首领狂暴'][diff],195,546,15)
+btn('翻开 · '+names[idx],195,614,258,55,()=>{meta.gear=gear;meta.diff=diff;start()},true,-.025)
+btn('返回',195,687,104,36,back)}
+function strike(a,r,type='arc',p=g){flash.push({a,r,type,x:p.x,y:p.y,t:time})}
+function bounce(s){s.bad=false;s.u*=-1.65;s.v*=-1.65;s.pow=4+g.v[36]+(unlock(20)?5:0);s.life=1.7;g.parry++;burst(s,Y);beep(790)}
+function dash(){
+if(mode!='play'||pen||g.charges<1)return
+let a=joy&&dist({x:joy.u,y:joy.v},joy)>4?Math.atan2(joy.v-joy.y,joy.u-joy.x):g.aim
+g.charges--;g.roll=.18;if(unlock(24))g.quick=2;if(unlock(25))g.ice=1.7;g.angle=a;g.inv=Math.max(g.inv,.24+g.v[42]*.08);g.dashes++;if(unlock(16))nova(g,10,260);beep(275)
+let close=g.e.some(o=>dist(o,g)<o.r+19)||g.shots.some(p=>p.bad&&dist(g,p)<36)||g.haz.some(z=>z.t<.12&&dist(g,nearest(g,z.a,z.b))<22)
+if(close){g.perfect++;g.recover+=1.5;g.slow=.45+g.v[59]*.2;g.ink=Math.min(maxInk(),g.ink+22);g.power=3+g.v[35];if(unlock(19))g.ice=1.25;say('好险！完美闪避');beep(880)}
+if(g.w==2){g.lead=6;g.cd=0}
+if(g.v[43])nova(g,6,225)
+if(g.v[44])g.ice=Math.max(g.ice,.4*g.v[44])
+if(g.v[45])g.guard=.6*g.v[45];if(g.v[39])g.guard=Math.max(g.guard,.4*g.v[39]);if(unlock(23)&&g.perfect&&close)g.shield=0
+}
+function shoot(p,a,pow=0,b=0){g.shots.push({x:p.x,y:p.y,u:cos(a)*350,v:sin(a)*350,life:1.95,pierce:g.v[14],pow,bounce:b})}
+function fight(d,target){
+let v=g.v,w=g.w,m=w>0&&w<=4,ev=g.route,dt=g.t,rate=Math.max(.5,Math.pow(.81,v[0])/(1+v[23]*.14+(g.rage>0?.79:0)+v[31]*.12+g.fused*.025)/(1+v[73]*.4+(w==1&&ev==2?.28:0)))
+if(g.roll>0){
+g.roll-=d;g.x=lim(g.x+cos(g.angle)*555*d,17,373);g.y=lim(g.y+sin(g.angle)*555*d,108,640)
+for(let s of g.shots)if((v[36]||unlock(20))&&s.bad&&dist(g,s)<43)bounce(s)
+for(let o of g.e)if(dist(o,g)<o.r+31&&o.dash!=g.dashes){o.dash=g.dashes;hurt(o,2+v[32]*3+(m?2:0))}
+}
+let max=1+Math.min(2,v[40]);if(g.charges<max){g.recover+=d;if(g.recover>=Math.max(1.65,3-v[41]*.47-(owns(6)?1:0))){g.charges++;g.recover=0}}
+specialTools(d,rate)
+if(!target||w==4||w==6)return
+let a=g.aim=Math.atan2(target.y-g.y,target.x-g.x),l=dist(target,g),reach=(w==1?112:w==2?144:146)*Math.min(1.6,1+v[30]*.14+(unlock(15)?.15:0)+v[75]*.45)
+if(g.cd>0||m&&l>reach+target.r)return
+g.swing++;g.last=dt;g.cd=[.42,.48,.235,1.65,.39,.43,.58,.5][w]*rate*(ev==2&&(w==0||w==2)?1.28:1)*(v[75]?1.2:1)
+let bonus=g.power;g.power=0
+if(w==3){
+ let r=(ev==1?80:62)*Math.min(1.6,1+v[30]*.13+v[75]*.45),delay=ev==1?.68:.45
+ g.drops.push({x:target.x,y:target.y,r,t:delay,max:delay,dmg:8+bonus+v[34]+(ev==1?6:0),n:ev==2?2:0})
+}else if(w==1||w==2){
+ let third=g.swing%3==0,angle=w==2?.31:((third?54:g.swing%3==1?100:120)+(ev==2?36:0)+v[33]*20)*P/360
+ strike(a,reach,w==2?'thrust':'arc');flash.at(-1).angle=angle
+ for(let o of g.e.slice().sort((p,q)=>dist(p,g)-dist(q,g))){
+ let r=dist(g,o);if(r>reach+o.r||Math.cos(Math.atan2(o.y-g.y,o.x-g.x)-a)<cos(angle))continue
+ hurt(o,(w==1?third?5:3:ev==2?5:2)+bonus+v[34]+(r<65?v[37]*2:0));extraHits(o)
+ if(w==1&&third&&!o.b){o.stun=.2;o.vx=cos(a)*180;o.vy=sin(a)*180}}
+ if(w==1&&third&&ev==1){shoot(g,a,4);g.shots.at(-1).pierce=5}
+ if(w==2&&ev!=1&&--g.lead<=0){g.cd=1.1;g.lead=6;beep(180)}
+}else{
+ let n=Math.min(5,1+v[1]+(w==0&&(g.swing%5==0||ev==1)?2:0))
+ for(let i=0;i<n;i++){shoot(g,a+(i-(n-1)/2)*.15,1+bonus+(w==0&&ev==2?3:0),w==5?3:0);g.shots.at(-1).pool=w==7}
+ if(w==7)g.ink+=3}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if(g.swing%2==0&&unlock(22))nova(g,7,195);if(g.swing%3==0&&v[38])nova(g,3+v[38],210)
+
+if(g.swing%2==0&&v[60])shoot(g,a,2*v[60])
+if(unlock(31)&&g.swing%2==0)shoot(g,a+.1,4);if(g.swing%3==0&&v[61])g.ice=.18*v[61]
+}
+function companions(d){
+let v=g.v,n=Math.min(4,(g.w==6?(g.route==1?2:0):0)+v[46]),cats=(unlock(26)?1:0)+(g.w==6?(1):0)+v[47];cats=Math.min(cats,5-n)
+g.pets.length=n+cats
+for(let i=0;i<n+cats;i++){let p=g.pets[i]??={x:g.x,y:g.y,cd:0},cat=p.cat=i>=n,t=g.t*2+i*6.28/Math.max(1,n),z=g.e.reduce((a,b)=>!a||dist(p,b)<dist(p,a)?b:a,null)
+p.cd-=d;let u=cat&&z?z.x:g.x+cos(t)*55,h=cat&&z?z.y:g.y+sin(t)*55
+p.x+=(u-p.x)*d*(cat?3:8);p.y+=(h-p.y)*d*(cat?3:8)
+if(z&&p.cd<0){let n=1+v[48]+(unlock(27)?2:0)+(owns(9)?2:0)+(g.mind>2?2:0)+(cat&&g.w==6&&g.route==2?4:0)
+if(cat){if(dist(p,z)>36)continue;hurt(z,n+2+g.power);g.power=0}else shoot(p,Math.atan2(z.y-p.y,z.x-p.x),n)
+p.cd=(cat?.57:.89)/(1+v[49]*.3+(g.mind>2?.4:0)+v[0]*.18+v[31]*.12+v[73]*.4)}}
+}
+function paintTools(){
+let w=g.w,t=g.t-g.last
+if(g.roll>0)for(let i=1;i<=3;i++)line([g.x-9*i*cos(g.angle),g.y+i*4,g.x-40*cos(g.angle),g.y-37*sin(g.angle)+i*4],B,2)
+for(let p of g.pets)at(p.x,p.y,()=>{if(p.cat){if(g.w==6&&g.route==2)x.scale(1.5,1.5);path([-12,5,-11,-12,-4,-6,5,-6,12,-12,12,5,0,11],W);txt('••',0,0,13)}else path([-11,-10,15,0,-11,10,-6,0],L,B)},p.cat?0:g.t)
+for(let f of flash){let k=(time-f.t)/.22;if(k>1)continue;at(f.x,f.y,()=>{if(f.type=='thrust'){line([0,0,f.r,0],Y,8);line([0,0,f.r,0],B)}
+else{let z=f.type=='all'?P:f.angle||1.17,q=[];for(let i=-14;i<=14;i++)q.push(f.r*cos(i*z/14),f.r*sin(i*z/14));line(q,Y,7);line(q,B,1.6)}},f.a)}
+flash=flash.filter(f=>time-f.t<.22)
+drawSpecial();if(w&&w!=4&&!(w==3&&g.drops.length)){let a=g.aim+(w==4?g.t*5:w==1&&t<.22?t*10-1.1:0),r=w==2&&t<.18?49:30;artTool(w,g.x+r*cos(a),g.y+r*sin(a),w==3?.96:.69,a)}
+}
+let extras='手长一点 攻势 冲刺斩 宽尺面 重手 好险 弹反大师 贴脸输出 碎纸雨 挡一下 多重冲刺 轻步 滑行 纸屑尾迹 凝时 护身步 纸飞机 涂鸦猫 好朋友 伙伴加速 墨水电池 墨墙加厚 笔尖爆裂 快速涂鸦 蓝墨喷泉 放电 冰冻笔迹 火星 暖手宝 幸运时刻 残影 寒潮 偷走时间 逆流 零钱袋 印花章 买一送一 幸运签 小红花 课代表 扫地机 灵光'.split(' ')
+cards.push(...extras)
+desc.push(...'近战范围增加|攻击速度提高|冲刺伤害 +3|直尺正面攻击角度增加 20°|近战伤害 +1|完美闪避强化下一击|冲刺弹反红弹，反击伤害 +1|近身追加两点伤害|每三击环射弹幕|冲刺时短暂护体|多储存一次冲刺|冲刺冷却缩短|延长冲刺无敌|冲刺时发射纸屑|冲刺冻结敌人|冲刺后生成护盾|召唤一架纸飞机|召唤一只追击猫|伙伴攻击 +1|伙伴攻速提高|回墨速度 +4|画线持续时间增加|落笔震击附近敌人|绘画时额外慢动作|画线释放环形纸团|每五击传导闪电|画线冻结敌人|每六击点燃目标|冻结时追加伤害|延长完美闪避慢动作|每两次攻击追加残弹|每三次攻击冻结敌人|敌人减速 7%|每十秒吹退敌群|立得 15 枚硬币|升级多拿 3 枚硬币|下一次购买双倍回血|暴击率 +7%|每击退 20 个增加生命上限|精英受到额外伤害|星星吸取范围 +45|增加一次刷新机会'.split('|'))
+let synergies=['长臂流星','闪光冲击','旋转课堂','红温重击','时空回避','弹反专家','贴脸满分','纸雨纷飞','绝对防御','滑步之王','冰封走廊','猫咪空军','双倍友情','流动墨池','蓝色电网','冰火交响','影子分身','迟到特权','幸运红包','满分作业','出逃诀窍']
+;[[30,34],[32,43],[33,2],[34,27],[35,59],[36,42],[37,15],[38,13],[39,11],[40,41],[44,45],[46,47],[48,49],[50,51],[54,55],[56,57],[60,61],[62,63],[64,67],[68,69],[70,71]].forEach(([a,b],i)=>pairs.push([a,b,synergies[i]]))
+function fusion(){g.fused=0;pairs.forEach((p,i)=>{if(i>=15&&unlock(i))g.fused++})}
+const rules=['常规卷 · 注意红色预警','闭卷 · 拾取范围缩小，经验 +25%','开卷 · 额外 2 次刷新','加时 · 多坚持 20 秒，结算加 300 分','附加题 · 额外精英，开局加 16 币','速写 · 初始墨水上限 +30']
+cards.push('破釜沉舟','最后一夜','提前交卷','巨型文具','临时抱佛脚')
+desc.push('伤害 +50%，生命上限 −1','攻速 +40%，移速 −15%','移速 +30%，墨水上限 −30','范围 +45%，攻击间隔 +20%','剩两心时伤害 +70%，无法画心回血')
+
+function offer(){
+let melee=g.w>=1&&g.w<=4
+let pool=cards.map((_,i)=>i).filter(i=>!g.banned.includes(i)&&g.v[i]<(i==8?999:[17,21,24,29,33,43,66].includes(i)?1:2)&&!(melee&&[1,12,14,16].includes(i))&&!(!melee&&[30,33,34,37].includes(i))&&!(i==33&&g.w!=1)&&!(i==1&&g.w==6)&&!([48,49].includes(i)&&!g.v[46]&&!g.v[47]&&g.w!=6)).filter(i=>i<72||!g.v[i]&&(i!=72||g.max>1)&&(i!=75||melee))
+choices=[]
+let pref=melee?[30,31,32,34,37,41,33]:g.w==6?[46,47,48,49,6]:g.w==7?[3,4,28,50,52]:[0,1,12,14,15,31]
+for(let j=0;j<3&&pool.length;j++){
+let q=pool.filter(i=>j==0?pref.includes(i):j==1?pairs.some(p=>p.slice(0,2).includes(i)&&g.v[p[0]==i?p[1]:p[0]]&&!g.v[i]):true)
+if(!q.length)q=pool;let i=q[Math.floor(randomGame()*q.length)];choices.push(i);pool.splice(pool.indexOf(i),1)}
+ban=false;g.opts=choices.slice();checkpoint()}
+function level(){clear();g.xp-=need();g.lv++;mode='level';offer();beep(860)}
+function skillMenu(){modal(ban?'划掉哪一项？':'挑一张便签')
+choices.forEach((i,j)=>{let y=233+98*j,p=pairs.find(p=>p.slice(0,2).includes(i)&&g.v[p[0]==i?p[1]:p[0]]&&!g.v[i])
+let tag=i>=72?'取舍':p?'合体':g.v[i]?'强化':[11,29,40,46,47,56].includes(i)?'稀有':'基础';btn(tag+' · '+cards[i]+'   Lv.'+(g.v[i]+1),195,y,292,40,()=>{if(ban){g.banned.push(i);offer()}else pick(i)},j==0&&!ban);txt(desc[i],195,y+35,14);if(p)txt('★ '+p[2]+(pairs.indexOf(p)>14?' · 全局提速':' '),195,y+56,13,R)})
+btn('刷新 ×'+g.refresh,120,546,126,40,()=>{if(g.refresh){g.refresh--;offer()}})
+btn(ban?'取消划掉':'划掉 ×'+(2-g.banned.length),268,546,126,40,()=>{if(g.banned.length<2)ban=!ban})}
+function branch(){modal('文具进化');artTool(g.w,195,265,1.75,-.34)
+for(let i=0;i<2;i++){btn(routes[g.w][i],195,363+i*105,240,48,()=>{g.route=i+1;mode='play';g.inv=1.6;checkpoint()},!i);txt([['每一击散射','纸团伤害 +3'],['第三击释放贯穿波','扩大正面扇区并加速'],['省去换芯','穿刺伤害 +3，攻速降低'],['蓄力更久，扩大范围并增伤','落地后再弹两次'],['增加内圈尖端','变径轨道，尖端伤害增加'],['反弹时分出一颗','每次反弹强化翻倍'],['增加两架纸飞机','大猫攻击 +4'],['扩大墨池并延长持续时间','墨池干涸时爆炸']][g.w][i],195,405+i*105,15)}}
+function shop(){
+modal('课桌小卖部');txt('零钱 '+g.cash+' 枚    遗物 '+g.relic.length+'/3',195,218,16,B)
+g.stock.forEach((n,i)=>{let cost=Math.ceil((i?24:16)/(owns(4)?2:1)),y=271+88*i
+btn(g.relic.includes(n)?'已入袋':goods[n]+'   '+cost+' 枚',195,y,250,40,()=>{if(g.cash<cost||g.relic.includes(n)||g.relic.length>=3)return;g.cash-=cost;g.relic.push(n);if(g.v[66]){g.h=Math.min(g.max,g.h+2);g.v[66]=0}checkpoint()},g.cash>=cost&&!owns(n)&&g.relic.length<3)
+txt(benefit[n],195,y+36,15)})
+btn('继续跑',195,548,172,45,()=>{mode='play';g.inv=1.45;checkpoint()},true)}
+function surprise(){modal('捡到一张纸条');txt('一份没人认领的答案。',195,242,18);txt('要怎么处理呢？',195,279,16,B)
+;['偷瞄 · 得 30 币，下波多 6 怪','交给老师 · 回复 2 颗心','折纸飞机 · 多一位伙伴'].forEach((l,i)=>btn(l,195,351+i*77,291,46,()=>{if(!i){g.cash+=30;for(let j=0;j<6;j++)spawn(j)}else if(i==1)g.h=Math.min(g.max,g.h+2);else g.v[46]++;mode='play';g.inv=2;checkpoint()},i==2))}
+function lessons(d,old){
+let v=g.v;g.slow-=d;g.ink=Math.min(maxInk(),g.ink+d*((unlock(28)?9:0)+v[50]*4+(owns(0)?10:0)))
+if(!g.diff&&Math.floor(old/22)!=Math.floor(g.t/22))g.h=Math.min(g.max,g.h+1)
+if(unlock(32)&&Math.floor(old/7)!=Math.floor(g.t/7))g.ice=1;if(v[63]&&Math.floor(old/10)!=Math.floor(g.t/10))for(let o of g.e){o.stun=.4;o.vx=(o.x-g.x)*1.6;o.vy=(o.y-g.y)*1.6}
+if(!g.route&&g.lv>=5){clear();mode='branch';checkpoint();return}
+if(g.shop<2&&g.t>54+g.shop*65){g.shop++;clear();mode='shop';let pool=goods.map((_,i)=>i).filter(i=>!owns(i));g.stock=[];while(g.stock.length<3)g.stock.push(pool.splice(Math.floor(randomGame()*pool.length),1)[0]);checkpoint();return}
+if(!g.paper&&g.t>91){g.paper=true;clear();mode='paper';checkpoint();return}
+if(g.t>18&&g.t<55&&!g.crate){g.crate=true;g.box={x:125,y:224};say('靠近铅笔盒，翻翻里面！')}
+if(g.box&&dist(g,g.box)<39){g.box=null;g.cash+=12;g.ink+=40;burst(g,Y);say('捡到 12 枚硬币和墨水！')}
+if(g.t>65&&!g.pad)g.pad={x:258,y:489,t:0}
+if(g.pad&&dist(g.pad,g)<24&&g.pad.t<g.t){g.pad.t=g.t+8;g.guard=2;g.quick=4;say('踩到弹簧！加速 + 护盾')}
+}
+function extraHits(o){
+g.hits++;let v=g.v
+if(v[55]&&g.hits%5==0){let z=g.e.find(z=>z!=o&&z.h>0);if(z){z.h=Math.max(.1,z.h-3*v[55]);burst(z)}}
+if(unlock(30)&&g.ice>0)o.fire=.1;if(v[57]&&g.hits%6==0){o.fire=2;burst(o,R)}
+}
+function newEnemy(o,d,a,s){
+if(o.b)return [a,s]
+let k=o.k,t=o.age,l=dist(g,o),u=Math.floor(t/3)!=Math.floor((t-d)/3),p=g.trail
+if(o.fire>0){o.fire-=d;if(o.fire<=0)hurt(o,3)}
+if(o.elite){
+s*=.94
+if(u){let n=idx*2+o.elite-1
+if(n==0||n==10)for(let z of g.trail.filter((_,i)=>i%6==0))danger(z.x-16,z.y,z.x+16,z.y)
+if(n==1||n==9){danger(g.x,88,g.x,656);danger(0,g.y,390,g.y)}
+if(n==2||n==6){for(let x of [20,370])nova({x,y:o.y},7,84,true)}
+if(n==3||n==8)for(let i=0;i<3;i++)spawn(i+1)
+if(n==4){if(randomGame()<.4)g.loot.push({x:o.x,y:o.y,k:0});else nova(o,9,89,true)}
+if(n==5){for(let j=-1;j<=1;j++)danger(g.x+j*30,88,g.x+j*30,650)}
+if(n==7||n==11)nova(o,11,78,true,t)}
+if((idx==3||idx==5)&&o.elite==2){g.x+=cos(a)*d*47;g.y+=sin(a)*d*47}}
+if(o.mod>=0){
+if(o.mod==1||o.mod==5&&o.h<o.max*.6)s*=1.5
+if(o.mod==8&&l<100)a+=P
+if(o.mod==4&&l<85)g.chill=.45
+if(o.mod==3&&l<60&&g.cash>0&&!o.stolen){o.stolen=Math.min(5,g.cash);g.cash-=o.stolen}
+if(u&&o.mod==6)for(let z of g.e)if(!z.b&&dist(o,z)<99)z.h=Math.min(z.max,z.h+1)
+if(u&&o.mod==7)nova(o,5,95,true)
+if(u&&o.mod==9&&g.e.length<25)spawn(2)}
+if(idx==0&&k==3&&u)for(let z of g.e)if(z!=o&&!z.b&&dist(o,z)<130)z.h=Math.min(z.max,z.h+2)
+if(idx==0&&k==6)a+=sin(t*3)*1.2
+if(idx==1&&k==0&&u)nova(o,2,110,true,a+.28)
+
+if(idx==2&&k==0)for(let z of g.e)if(z.k==3&&dist(o,z)<55){o.stun=.45;z.stun=.45;o.vx=-150;o.vy=145;z.vx=150;z.vy=-145;burst(o);break}
+if(idx==3&&k==2)s*=1.48
+if(idx==4&&k==1&&u&&g.walls.length)g.walls.shift()
+if(idx==5&&k==1&&p.length>28)a=Math.atan2(p[0].y-o.y,p[0].x-o.x)
+if(k>=7){let id=idx*3+k-7
+switch(id){
+case 0:if(u)nova(o,3,97,true,a);break
+case 1:if(u&&dist(g,{x:390-o.x,y:734-o.y})>88){o.x=390-o.x;o.y=734-o.y;burst(o)}break
+case 2:if(u)for(let j of [-1,1])danger(g.x+j*29,88,g.x+j*29,659);break
+case 3:s*=.54;o.armor=t%3<1.5;break
+case 4:if(u)for(let j of [-1,0,1])nova(o,1,115,true,a+j*.24);break
+case 5:if(l<109)g.chill=.3;break
+case 6:if(u)nova(o,7,135,true,t);s*=.46;break
+case 7:a+=1.62*sin(t*4);s*=1.44;break
+case 8:if(l<180){g.x+=cos(a)*d*50;g.y+=sin(a)*d*50}break
+case 9:if(u)danger(o.x-85,o.y,o.x+85,o.y);break
+case 10:if(u){g.ink=Math.max(0,g.ink-6);burst(o,Y)}break
+case 11:if(u)g.chill=1;break
+case 12:if(u&&g.e.length<24)spawn(2);break
+case 13:o.armor=t%4<2;break
+case 14:if(u)for(let z of g.e)z.boost=1.8;break
+case 15:if(u)nova(o,8,87,true,t);break
+case 16:if(p.length>25){let z=p[Math.floor(t*9)%25];a=Math.atan2(z.y-o.y,z.x-o.x)}break
+case 17:s*=l<150?1.8:.45;break}}
+if(o.boost>0){o.boost-=d;s*=1.5}
+return [a,s]}
+function maxInk(){return 100+30*g.v[4]-30*g.v[74]}
+function tips(){
+ let list=[],r=(g.route==2?84+32*sin(g.t*3):85)+g.v[30]*9+g.v[75]*24
+ for(let j=0;j<(g.route==1?4:2);j++){let a=g.orbit+j*P+(j>1?P/2:0),h=j>1?48:r;list.push({x:g.x+cos(a)*h,y:g.y+sin(a)*h})}
+ return list
+}
+function pool(o){if(g.pools.length>=12)g.pools.shift();g.pools.push({x:o.x,y:o.y,r:g.route==1?65:42,t:g.route==1?4.5:3})}
+function specialTools(d,rate){
+ let v=g.v
+ g.mind=lim(g.mind+d*(joy&&Math.hypot(joy.u-joy.x,joy.v-joy.y)>12?1:-2),0,3)
+ g.orbit=(g.orbit||0)+d*5/rate
+ if(g.w==4)for(let p of tips())for(let o of g.e.slice())if(!(o.spoke>g.t)&&dist(o,p)<o.r+10){o.spoke=g.t+.26;hurt(o,4+v[34]+g.power+(g.route==2?2:0));g.power=0;extraHits(o)}
+ g.drops=g.drops.filter(p=>{p.t-=d;if(p.t>0)return true
+ strike(0,p.r,'all',p);burst(p);beep(130)
+ for(let o of g.e.slice())if(dist(o,p)<o.r+p.r){hurt(o,p.dmg);extraHits(o);if(!o.b&&dist(o,p)<p.r*.5){o.stun=.32;o.vx=(o.x-p.x)*6;o.vy=(o.y-p.y)*6}}
+ if(!p.n--)return false
+ let z=g.e.filter(o=>o.h>0).sort((a,b)=>dist(p,a)-dist(p,b))[0];if(!z)return false
+ p.x=z.x;p.y=z.y;p.max=p.t=.29;p.dmg=Math.ceil(p.dmg*.6);return true})
+ g.pools=g.pools.filter(p=>{p.t-=d;for(let o of g.e.slice())if(dist(o,p)<o.r+p.r){
+ if(!(o.wet>g.t)){o.wet=g.t+.5;hurt(o,1)}
+ if(p.t<=0&&g.route==2){hurt(o,4);burst(p)}}
+ return p.t>0})
+}
+function drawSpecial(){
+ if(g.w==4)for(let p of tips()){line([g.x,g.y,p.x,p.y],'#5883ca77',1.4);star(p.x,p.y,10)}
+ if(g.w==6){line([g.x-18,g.y+33,g.x+18,g.y+33],L,4);line([g.x-18,g.y+33,g.x-18+12*g.mind,g.y+33],B,4)}
+ for(let p of g.drops){x.save();x.setLineDash([6,5]);oval(p.x,p.y,p.r,p.r,'#549aff18',B);x.restore();artTool(3,p.x,p.y-55*p.t/p.max,.85,-p.t)}
+}
+const formula=['y = kx + b','y = x²','y = sin x','y = cos x','y = 1/x','y = |x|','x² + y² = r²','y = eˣ','y = ln x','分段函数']
+function exam(n,delay=1.36){
+ let cy=lim(g.y,185,555),cx=lim(g.x,97,293),b=g.haz.length,label='',j=(g.exam||0)%3
+ function seg(a,b,c,d,t=0){danger(a,b,c,d,delay+t)}
+ function circle(a,b,r,t=0){for(let i=0;i<32;i++){let u=i*P/16,v=u+P/16;seg(a+r*cos(u),b+r*sin(u),a+r*cos(v),b+r*sin(v),t)}}
+ if(n==0){
+ let k=(g.math??0)%10;g.math=k+1;label=formula[k]
+ let scale=j==1?-1:1
+ if(k==6)circle(cx,cy+69,83)
+ else{let point=u=>[u*70+cx,cy-scale*[u*55,45*u*u,85*sin(2*u),85*cos(2*u),48/u,66*Math.abs(u),0,49*(Math.exp(u)-1),70*Math.log(u),u<0?u*40:60*Math.sin(3*u)][k]]
+ for(let i=-42;i<42;i++){if(k==4&&Math.abs(i+.5)<2||k==8&&i<1)continue
+ let a=point(i/10),z=point((i+1)/10);if(a[0]<-10||a[0]>390||Math.max(a[1],z[1])<80||Math.min(a[1],z[1])>665)continue;seg(...a,...z)}}
+ }else if(n==1){label=['完形填空 · 穿过缺口','听力 · 两声回响','字母雨'][j]
+ if(!j)for(let i=0;i<3;i++){let gap=lim(cx+(i-1)*62,68,322);seg(0,cy+i*85-85,gap-54,cy+i*85-85,i*.52);seg(gap+54,cy+i*85-85,390,cy+i*85-85,i*.52)}
+ if(j==1){circle(cx,cy+65,70);circle(cx,cy+65,137,.55)}
+ if(j==2)for(let i=0;i<5;i++)seg(i*82+26,110,i*82+26,650,i*.24)
+ }else if(n==2){label=['镜面反射','单摆','干涉条纹'][j]
+ if(!j){seg(0,cy-140,390,cy);seg(390,cy,0,cy+140)}
+ if(j==1)for(let i=-2;i<=2;i++)seg(195,96,195+100*i,cy+105,i*.32+.65)
+ if(j==2)for(let i=0;i<5;i++)seg(0,cy-200+i*100,390,cy-200+i*100,(i%2)*.52)
+ }else if(n==3){label=['闹钟响了','台灯扫过','翻身！'][j]
+ if(!j){circle(cx,cy-45,55);circle(cx,cy-45,102,.48)}
+ if(j==1)for(let i=0;i<4;i++)seg(70,190,cx-120+i*80,648,.35*i)
+ if(j==2)for(let i=0;i<3;i++)seg(0,cy-80+i*80,390,cy-80+i*80,i*.3)
+ }else if(n==4){label='红笔批改';seg(cx-180,cy-180,cx+180,cy+180);seg(cx-180,cy+180,cx+180,cy-180);if(j)seg(0,cy,390,cy,.6)}
+ else{label='镜像 · 小心脚印';seg(390-g.x,90,390-g.x,654);for(let i=5;i<g.trail.length;i+=5){let a=g.trail[i-5],z=g.trail[i];seg(a.x,a.y,z.x,z.y)}}
+ let added=g.haz.slice(b)
+ if(added.length){
+ let test=g.haz.filter(z=>Math.abs(z.t-delay)<.29),safe=false
+ outer:for(let i=0;i<=4;i++)for(let a=0;a<16;a++){let p={x:lim(g.x+i*19*cos(a*P/8),18,372),y:lim(g.y+i*19*sin(a*P/8),110,639)}
+ if(test.every(z=>dist(p,nearest(p,z.a,z.b))>24)){safe=true;break outer}}
+ if(!safe)g.haz.length=b;else for(let z of added)z.label=label
+ }
+ g.exam=(g.exam||0)+1
+}
+function warnings(){
+ x.save();x.beginPath();x.rect(0,86,390,576);x.clip()
+ for(let active of [false,true]){x.beginPath();for(let z of g.haz)if((z.t<=0)==active){x.moveTo(z.a.x,z.a.y);x.lineTo(z.b.x,z.b.y)}
+ x.setLineDash(active?[]:[6,5]);x.lineWidth=active?12:2.8;x.strokeStyle=active?'#e03e4bba':'#de5055cd';x.stroke()}
+ x.restore()
+ let f=g.haz.find(z=>z.label);if(f){box(96,126,198,25,W,R);txt(f.label,195,139,14,R)}
+}
+const badges=[['第一笔','完成一次画线'],['开门红','击退 5 个敌人'],['铃声之前','生存 30 秒'],['擦肩而过','完成一次完美闪避'],['文具升级','选择进化分支'],['滴水不漏','单局用画线拦截 8 次'],['一气呵成','达成 10 连击'],['课代表让路','击败一名精英'],['百题斩','累计击退 100 个'],['交卷啦','击败任意首领'],['全优答卷','无伤击败首领并过关'],['两种春天','看过两种结局']]
+meta.medals??={}
+function award(win){
+ let ok=[g.draws,g.kill>=5,g.t>=30,g.perfect,g.route,g.blocks>=8,g.high>=10,g.elites,meta.total+(mode=='play'?g.kill:0)>=100,win||g.round,win&&!g.injuries,meta.book.end0&&meta.book.end1],fresh=[]
+ ok.forEach((v,i)=>{if(v&&!meta.medals[i]){meta.medals[i]=true;g.newBadges.push(i);fresh.push(i)}})
+ if(!fresh.length)return
+ if(mode=='play'&&g.noticeCount<2&&g.nextNotice<=g.t){g.noticeCount++;g.nextNotice=g.t+45;g.notice={at:time,text:badges[fresh[0]][0]+(fresh.length>1?' 等 '+fresh.length+' 项':'')}}
+ keep()
+}
+function toast(){
+ if(mode!='play'||!g.notice)return
+ let t=time-g.notice.at;if(t<0||t>2.25)return
+ at(195,24-44*(1-lim(Math.min(t,2.25-t)*5,0,1)),()=>{box(-115,-19,230,38,'#fff7d6','#ae7d31');star(-92,0,12);txt('成就解锁  ·  '+g.notice.text,12,0,15,D)},-.012)
+}
+let shelf=0
+function journal(){
+ txt('小白的纪念册',195,62,29,B,-.035);txt('收集进度   '+Object.keys(meta.medals).length+' / 12',195,108,15)
+ for(let i=0;i<6;i++){let j=i+shelf*6,y=169+i*73,on=meta.medals[j];box(32,y-28,326,61,on?'#fff6d2':W,on?'#bc9141':L);star(65,y,17,on?Y:L);txt(badges[j][0],192,y-9,18,on?B:D);txt(badges[j][1],192,y+14,13);txt(on?'已得':'未得',321,y,13,on?B:'#78889b')}
+ btn(shelf?'‹ 入门篇':'挑战篇 ›',111,641,140,44,()=>shelf=1-shelf);btn('冒险记录',273,641,140,44,()=>{page=0;mode='record'},true)
+ btn('回封面',195,699,115,34,back)
+}
+function report(){
+ txt('本场答卷',195,64,28,B);txt(names[idx]+'  /  '+weapon[g.w]+'  /  Lv.'+g.lv,195,111,16)
+ let a=['坚持 '+Math.floor(g.t)+' 秒   ·   击退 '+g.kill+' 个','总伤害 '+g.damage+'   ·   单击最高 '+g.peak,'完美闪避 '+g.perfect+'   ·   画线拦截 '+g.blocks,'精英 '+g.elites+'   ·   最高连击 '+g.high]
+ rows(a,164);txt('本局新成就  /  '+g.newBadges.length,195,323,18,B)
+ if(!g.newBadges.length)txt('这页留给下一次冒险。',195,380,16)
+ g.newBadges.forEach((id,i)=>txt('★ '+badges[id][0],108+172*(i%2),371+Math.floor(i/2)*40,15,B))
+ btn('本局构筑',107,658,140,48,()=>mode='build');btn('返回成绩单',275,658,147,48,()=>mode=g.h>0?'win':'lost',true)
+}
+let last=0;function loop(t){let dt=Math.min(.04,(t-last)/1000);last=t;time+=dt;update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>
+
+
