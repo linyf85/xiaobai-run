@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   // Set only after the owner approves the collector and supplies their public site name.
-  const site = "";
+  const site = "xiaobai-run";
   const prefix = "/xiaobai-run/";
   const version = /^\/xiaobai-run\/(v[1-6])\.html$/.exec(location.pathname);
   const lobby = location.pathname === prefix || location.pathname === prefix + "index.html";
