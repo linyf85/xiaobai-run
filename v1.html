@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>小白，快跑！</title><style>*{touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;background:#d5e0ed;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}canvas{width:min(100vw,53.42vh);width:min(100vw,53.42dvh);aspect-ratio:390/730;box-shadow:0 6px 40px #22365035;cursor:pointer}</style><canvas width=780 height=1460></canvas><script>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>小白，快跑！</title><style>*{touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;background:#d5e0ed;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}canvas{width:min(100vw,53.42vh);width:min(100vw,53.42dvh);aspect-ratio:390/730;box-shadow:0 6px 40px #22365035;cursor:pointer}</style><canvas width=780 height=1460></canvas><script defer src="./analytics.js"></script><script>
 const c=document.querySelector('canvas'),x=c.getContext('2d'),P=Math.PI,D='#282a40',B='#2456ac',R='#d85052',Y='#ffdf73',W='#fffef8',L='#dceafe',sin=Math.sin,cos=Math.cos,rand=Math.random,lim=(v,l,h)=>Math.max(l,Math.min(v,h)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 x.scale(2,2)
 let seed=1,rr=()=>((seed=seed*16807%2147483647)/2147483647-.5)
@@ -63,7 +63,7 @@ btn('冒险记录',266,670,121,40,()=>mode='record')
 function structuredCloneSafe(a){return JSON.parse(JSON.stringify(a))}
 let cards=['纸团连发','双倍珍珠','围巾旋风','带电笔迹','超大墨瓶','冰美式','旋转圆规','加长围巾','小饼干','风一样快','橡皮筋','自信墨镜'],desc=['发射间隔缩短 18%','多扔一颗纸团','周期性震退敌人','画线触敌造成伤害','墨水上限 +30，立即补满','旋风与护盾冷却缩短','多一颗环绕星，撞击敌人','扩大吸取和旋风范围','回复一颗心，满血加上限','奔跑速度 +15%','延长线条，反弹更远','每隔一段时间抵挡伤害'],pairs=[[0,1,'珍珠风暴'],[2,5,'冰冻龙卷'],[3,4,'高压电网'],[6,7,'星环领域']]
 let choices=[],deadline=0,task
-function start(){g={id:idx,x:195,y:389,h:3,max:3,t:0,lv:1,xp:0,ink:100,kill:0,v:Array(12).fill(0),e:[],shots:[],loot:[{x:120,y:315,k:0},{x:224,y:272,k:0},{x:295,y:380,k:0},{x:163,y:483,k:0}],walls:[],spawn:0,cd:0,spin:2,shield:0,inv:0,event:0,boss:false,help:!meta.learn,points:0};fx=[];spawn(0);g.e[0].x=87;g.e[0].y=183;mode=g.help?'teach':'play';checkpoint()}
+function start(){window.xiaobaiRecordStart?.();g={id:idx,x:195,y:389,h:3,max:3,t:0,lv:1,xp:0,ink:100,kill:0,v:Array(12).fill(0),e:[],shots:[],loot:[{x:120,y:315,k:0},{x:224,y:272,k:0},{x:295,y:380,k:0},{x:163,y:483,k:0}],walls:[],spawn:0,cd:0,spin:2,shield:0,inv:0,event:0,boss:false,help:!meta.learn,points:0};fx=[];spawn(0);g.e[0].x=87;g.e[0].y=183;mode=g.help?'teach':'play';checkpoint()}
 function checkpoint(){save=structuredCloneSafe(g);keep()}
 function clear(){joy=null;pen=false;stroke=[]}
 function resume(){clear();mode='ready';deadline=time+1.4;g.inv=Math.max(1,g.inv)}
