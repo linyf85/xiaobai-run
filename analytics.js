@@ -3,7 +3,7 @@
   // Set only after the owner approves the collector and supplies their public site name.
   const site = "xiaobai-run";
   const prefix = "/xiaobai-run/";
-  const version = /^\/xiaobai-run\/(v[1-7])\.html$/.exec(location.pathname);
+  const version = /^\/xiaobai-run\/(v[1-8])\.html$/.exec(location.pathname);
   const lobby = location.pathname === prefix || location.pathname === prefix + "index.html";
   const allowed = location.origin === "https://linyf85.github.io"
     && (lobby || version) && window.self === window.top
